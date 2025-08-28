@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account - CourseHub</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fcoursehub8411back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary-50 via-secondary-50 to-accent-50">
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-primary-200 to-secondary-200 rounded-full opacity-20 animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-accent-200 to-primary-200 rounded-full opacity-15 animate-pulse" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-secondary-100 to-accent-100 rounded-full opacity-10 animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 px-4 py-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gradient">CourseHub</h1>
+                        <p class="text-xs text-text-secondary">Smart Course Registration</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="course_catalog.html" class="text-text-secondary hover:text-primary transition-colors duration-200">
+                        <i class="fas fa-book-open mr-2"></i>Catalog
+                    </a>
+                    <a href="login.html" class="text-primary hover:text-primary-600 font-medium transition-colors duration-200">
+                        Sign In
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-8">
+        <div class="w-full max-w-2xl">
+            <!-- Registration Card -->
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal p-8 border border-white/20">
+                <!-- Welcome Section -->
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-plus text-2xl text-white"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-text-primary mb-2">Create Your Account</h2>
+                    <p class="text-text-secondary">Join CourseHub to start managing your academic journey</p>
+                </div>
+
+                <!-- Progress Indicator -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium text-primary" id="stepIndicator">Step 1 of 3</span>
+                        <span class="text-sm text-text-secondary" id="progressText">Personal Information</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-2 rounded-full transition-all duration-300" style="width: 33%" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <!-- Registration Form -->
+                <form id="registrationForm" class="space-y-6">
+                    <!-- Step 1: Personal Information -->
+                    <div id="step1" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- First Name -->
+                            <div class="space-y-2">
+                                <label for="firstName" class="block text-sm font-medium text-text-primary">
+                                    <i class="fas fa-user mr-2 text-primary"></i>First Name
+                                </label>
+                                <input type="text" id="firstName" name="firstName" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-white/50 backdrop-blur-sm" placeholder="John" required />
+                                <div class="text-sm text-error opacity-0 transition-opacity duration-200" id="firstNameError">
+                                    First name is required
+                                </div>
+                            </div>
+
+                            <!-- Last Name -->
+                            <div class="space-y-2">
+                                <label for="lastName" class="block text-sm font-medium text-text-primary">
+                                    <i class="fas fa-user mr-2 text-primary"></i>Last Name
+                                </label>
+                                <input type="text" id="lastName" name="lastName" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-white/50 backdrop-blur-sm" placeholder="Doe" required />
+                                <div class="text-sm text-error opacity-0 transition-opacity duration-200" id="lastNameError">
+                                    Last name is required
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="space-y-2">
+                            <label for="email" class="block text-sm font-medium text-text-primary">
+                                <i class="fas fa-envelope mr-2 text-primary"></i>Email Address
+                            </label>
+                            <div class="relative">
+                                <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-white/50 backdrop-blur-sm" placeholder="john.doe@university.edu" required />
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                    <i class="fas fa-check text-success opacity-0 transition-opacity duration-200" id="emailValid"></i>
+                                </div>
+                            </div>
+                            <div class="text-sm text-error opacity-0 transition-opacity duration-200" id="emailError">
+                                Please enter a valid email address
+                            </div>
+                        </div>
+
+                        <!-- Student ID -->
+                        <div class="space-y-2">
+                            <label for="studentId" class="block text-sm font-medium text-text-primary">
+                                <i class="fas fa-id-card mr-2 text-primary"></i>Student ID
+                            </label>
+                            <input type="text" id="studentId" name="studentId" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-white/50 backdrop-blur-sm" placeholder="STU123456" required />
+                            <div class="text-sm text-error opacity-0 transition-opacity duration-200" id="studentIdError">
+                                Student ID must be at least 6 characters
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Account Credentials -->
+                    <div id="step2" class="space-y-6 hidden">
+                        <!-- Password -->
+                        <div class="space-y-2">
+                            <label for="password" class="block text-sm font-medium text-text-primary">
+                                <i class="fas fa-lock mr-2 text-primary"></i>Password
+                            </label>
+                            <div class="relative">
+                                <input type="password" id="password" name="password" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-white/50 backdrop-blur-sm pr-12" placeholder="Create a strong password" required />
+                                <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center" onclick="togglePassword('password')">
+                                    <i class="fas fa-eye text-text-secondary hover:text-primary transition-colors duration-200" id="passwordToggle"></i>
+                                </button>
+                            </div>
+                            
+                            <!-- Password Strength Indicator -->
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-2">
+                                    <div class="flex-1 bg-gray-200 rounded-full h-1">
+                                        <div class="h-1 rounded-full transition-all duration-300" id="passwordStrengthBar"></div>
+                                    </div>
+                                    <span class="text-xs font-medium" id="passwordStrengthText">Weak</span>
+                                </div>
+                                <div class="text-sm text-text-secondary">
+                                    <div class="grid grid-cols-2 gap-2 text-xs">
+                                        <div class="flex items-center" id="lengthCheck">
+                                            <i class="fas fa-times text-error mr-1"></i>8+ characters
+                                        </div>
+                                        <div class="flex items-center" id="uppercaseCheck">
+                                            <i class="fas fa-times text-error mr-1"></i>Uppercase letter
+                                        </div>
+                                        <div class="flex items-center" id="numberCheck">
+                                            <i class="fas fa-times text-error mr-1"></i>Number
+                                        </div>
+                                        <div class="flex items-center" id="specialCheck">
+                                            <i class="fas fa-times text-error mr-1"></i>Special character
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="space-y-2">
+                            <label for="confirmPassword" class="block text-sm font-medium text-text-primary">
+                                <i class="fas fa-lock mr-2 text-primary"></i>Confirm Password
+                            </label>
+                            <div class="relative">
+                                <input type="password" id="confirmPassword" name="confirmPassword" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-white/50 backdrop-blur-sm pr-12" placeholder="Confirm your password" required />
+                                <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center" onclick="togglePassword('confirmPassword')">
+                                    <i class="fas fa-eye text-text-secondary hover:text-primary transition-colors duration-200" id="confirmPasswordToggle"></i>
+                                </button>
+                            </div>
+                            <div class="text-sm text-error opacity-0 transition-opacity duration-200" id="confirmPasswordError">
+                                Passwords do not match
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Academic Details -->
+                    <div id="step3" class="space-y-6 hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Program -->
+                            <div class="space-y-2">
+                                <label for="program" class="block text-sm font-medium text-text-primary">
+                                    <i class="fas fa-graduation-cap mr-2 text-primary"></i>Program
+                                </label>
+                                <select id="program" name="program" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-white/50 backdrop-blur-sm" required>
+                                    <option value>Select your program</option>
+                                    <option value="computer-science">Computer Science</option>
+                                    <option value="business-admin">Business Administration</option>
+                                    <option value="engineering">Engineering</option>
+                                    <option value="psychology">Psychology</option>
+                                    <option value="biology">Biology</option>
+                                    <option value="mathematics">Mathematics</option>
+                                    <option value="english">English Literature</option>
+                                    <option value="history">History</option>
+                                </select>
+                            </div>
+
+                            <!-- Year Level -->
+                            <div class="space-y-2">
+                                <label for="yearLevel" class="block text-sm font-medium text-text-primary">
+                                    <i class="fas fa-calendar-alt mr-2 text-primary"></i>Year Level
+                                </label>
+                                <select id="yearLevel" name="yearLevel" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-white/50 backdrop-blur-sm" required>
+                                    <option value>Select year level</option>
+                                    <option value="freshman">Freshman (1st Year)</option>
+                                    <option value="sophomore">Sophomore (2nd Year)</option>
+                                    <option value="junior">Junior (3rd Year)</option>
+                                    <option value="senior">Senior (4th Year)</option>
+                                    <option value="graduate">Graduate Student</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Terms and Conditions -->
+                        <div class="space-y-4">
+                            <label class="flex items-start space-x-3">
+                                <input type="checkbox" id="termsAccepted" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary mt-1" required />
+                                <span class="text-sm text-text-secondary">
+                                    I agree to the <a href="javascript:void(0)" class="text-primary hover:text-primary-600 underline">Terms of Service</a> and <a href="javascript:void(0)" class="text-primary hover:text-primary-600 underline">Privacy Policy</a>
+                                </span>
+                            </label>
+                            
+                            <label class="flex items-start space-x-3">
+                                <input type="checkbox" id="emailUpdates" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary mt-1" />
+                                <span class="text-sm text-text-secondary">
+                                    I would like to receive course updates and academic notifications via email
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex items-center justify-between pt-6">
+                        <button type="button" id="prevBtn" class="px-6 py-3 border border-gray-200 text-text-secondary rounded-lg font-medium hover:bg-gray-50 transition-all duration-200 hidden" onclick="previousStep()">
+                            <i class="fas fa-arrow-left mr-2"></i>Previous
+                        </button>
+                        
+                        <div class="flex space-x-4 ml-auto">
+                            <button type="button" id="nextBtn" class="bg-gradient-to-r from-primary to-secondary text-white py-3 px-6 rounded-lg font-medium hover:shadow-lg transform hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center" onclick="nextStep()">
+                                <span>Next</span>
+                                <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                            
+                            <button type="submit" id="submitBtn" class="bg-gradient-to-r from-primary to-secondary text-white py-3 px-6 rounded-lg font-medium hover:shadow-lg transform hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center hidden">
+                                <span id="submitText">Create Account</span>
+                                <div class="hidden ml-2" id="submitLoader">
+                                    <div class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Sign In Link -->
+                <div class="mt-8 text-center">
+                    <p class="text-text-secondary">
+                        Already have an account? 
+                        <a href="login.html" class="text-primary hover:text-primary-600 font-medium transition-colors duration-200">
+                            Sign in here
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Trust Indicators -->
+            <div class="mt-8 text-center">
+                <div class="flex items-center justify-center space-x-4 text-xs text-text-secondary">
+                    <div class="flex items-center">
+                        <i class="fas fa-shield-alt text-success mr-1"></i>
+                        SSL Secured
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-lock text-success mr-1"></i>
+                        256-bit Encryption
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-user-shield text-success mr-1"></i>
+                        FERPA Compliant
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 px-4 py-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center text-sm text-text-secondary">
+                <p>&copy; 2025 CourseHub. All Rights Reserved.</p>
+                <div class="mt-2 space-x-4">
+                    <a href="javascript:void(0)" class="hover:text-primary transition-colors duration-200">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-colors duration-200">Terms of Service</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-colors duration-200">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        // Step navigation
+        function nextStep() {
+            if (validateCurrentStep()) {
+                if (currentStep < totalSteps) {
+                    currentStep++;
+                    updateStepDisplay();
+                }
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStepDisplay();
+            }
+        }
+
+        function updateStepDisplay() {
+            // Hide all steps
+            for (let i = 1; i <= totalSteps; i++) {
+                document.getElementById(`step${i}`).classList.add('hidden');
+            }
+            
+            // Show current step
+            document.getElementById(`step${currentStep}`).classList.remove('hidden');
+            
+            // Update progress bar
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            
+            // Update step indicator
+            document.getElementById('stepIndicator').textContent = `Step ${currentStep} of ${totalSteps}`;
+            
+            // Update progress text
+            const progressTexts = ['Personal Information', 'Account Credentials', 'Academic Details'];
+            document.getElementById('progressText').textContent = progressTexts[currentStep - 1];
+            
+            // Update button visibility
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (currentStep === 1) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+            
+            if (currentStep === totalSteps) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+        }
+
+        function validateCurrentStep() {
+            let isValid = true;
+            
+            if (currentStep === 1) {
+                // Validate personal information
+                const firstName = document.getElementById('firstName').value.trim();
+                const lastName = document.getElementById('lastName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const studentId = document.getElementById('studentId').value.trim();
+                
+                if (!firstName) {
+                    showError('firstNameError');
+                    isValid = false;
+                } else {
+                    hideError('firstNameError');
+                }
+                
+                if (!lastName) {
+                    showError('lastNameError');
+                    isValid = false;
+                } else {
+                    hideError('lastNameError');
+                }
+                
+                if (!email || !isValidEmail(email)) {
+                    showError('emailError');
+                    isValid = false;
+                } else {
+                    hideError('emailError');
+                }
+                
+                if (!studentId || studentId.length < 6) {
+                    showError('studentIdError');
+                    isValid = false;
+                } else {
+                    hideError('studentIdError');
+                }
+            } else if (currentStep === 2) {
+                // Validate credentials
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (!isStrongPassword(password)) {
+                    isValid = false;
+                }
+                
+                if (password !== confirmPassword) {
+                    showError('confirmPasswordError');
+                    isValid = false;
+                } else {
+                    hideError('confirmPasswordError');
+                }
+            } else if (currentStep === 3) {
+                // Validate academic details
+                const program = document.getElementById('program').value;
+                const yearLevel = document.getElementById('yearLevel').value;
+                const termsAccepted = document.getElementById('termsAccepted').checked;
+                
+                if (!program || !yearLevel || !termsAccepted) {
+                    isValid = false;
+                }
+            }
+            
+            return isValid;
+        }
+
+        function showError(errorId) {
+            document.getElementById(errorId).style.opacity = '1';
+        }
+
+        function hideError(errorId) {
+            document.getElementById(errorId).style.opacity = '0';
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // Real-time email validation
+        document.getElementById('email').addEventListener('input', function(e) {
+            const email = e.target.value;
+            const emailValid = document.getElementById('emailValid');
+            const emailError = document.getElementById('emailError');
+            
+            if (email && isValidEmail(email)) {
+                emailValid.style.opacity = '1';
+                emailError.style.opacity = '0';
+                e.target.style.borderColor = '#10B981';
+            } else if (email) {
+                emailValid.style.opacity = '0';
+                emailError.style.opacity = '1';
+                e.target.style.borderColor = '#EF4444';
+            } else {
+                emailValid.style.opacity = '0';
+                emailError.style.opacity = '0';
+                e.target.style.borderColor = '';
+            }
+        });
+
+        // Password strength checker
+        function isStrongPassword(password) {
+            const checks = {
+                length: password.length >= 8,
+                uppercase: /[A-Z]/.test(password),
+                number: /\d/.test(password),
+                special: /[!@#$%^&*(),.?":{}|<>]/.test(password)
+            };
+            
+            updatePasswordChecks(checks);
+            
+            const score = Object.values(checks).filter(Boolean).length;
+            updatePasswordStrength(score);
+            
+            return score >= 3;
+        }
+
+        function updatePasswordChecks(checks) {
+            const checkElements = {
+                length: 'lengthCheck',
+                uppercase: 'uppercaseCheck',
+                number: 'numberCheck',
+                special: 'specialCheck'
+            };
+            
+            Object.keys(checks).forEach(key => {
+                const element = document.getElementById(checkElements[key]);
+                const icon = element.querySelector('i');
+                
+                if (checks[key]) {
+                    icon.className = 'fas fa-check text-success mr-1';
+                } else {
+                    icon.className = 'fas fa-times text-error mr-1';
+                }
+            });
+        }
+
+        function updatePasswordStrength(score) {
+            const strengthBar = document.getElementById('passwordStrengthBar');
+            const strengthText = document.getElementById('passwordStrengthText');
+            
+            const strengths = [
+                { width: '25%', color: '#EF4444', text: 'Weak' },
+                { width: '50%', color: '#F59E0B', text: 'Fair' },
+                { width: '75%', color: '#10B981', text: 'Good' },
+                { width: '100%', color: '#059669', text: 'Strong' }
+            ];
+            
+            const strength = strengths[score - 1] || strengths[0];
+            
+            strengthBar.style.width = strength.width;
+            strengthBar.style.backgroundColor = strength.color;
+            strengthText.textContent = strength.text;
+            strengthText.style.color = strength.color;
+        }
+
+        // Password input listener
+        document.getElementById('password').addEventListener('input', function(e) {
+            isStrongPassword(e.target.value);
+        });
+
+        // Confirm password validation
+        document.getElementById('confirmPassword').addEventListener('input', function(e) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = e.target.value;
+            const confirmPasswordError = document.getElementById('confirmPasswordError');
+            
+            if (confirmPassword && password !== confirmPassword) {
+                confirmPasswordError.style.opacity = '1';
+                e.target.style.borderColor = '#EF4444';
+            } else {
+                confirmPasswordError.style.opacity = '0';
+                e.target.style.borderColor = confirmPassword ? '#10B981' : '';
+            }
+        });
+
+        // Password toggle
+        function togglePassword(fieldId) {
+            const passwordInput = document.getElementById(fieldId);
+            const toggleIcon = document.getElementById(fieldId + 'Toggle');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!validateCurrentStep()) {
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            const submitLoader = document.getElementById('submitLoader');
+            
+            // Show loading state
+            submitText.classList.add('hidden');
+            submitLoader.classList.remove('hidden');
+            submitBtn.disabled = true;
+            
+            // Collect form data
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                studentId: document.getElementById('studentId').value,
+                password: document.getElementById('password').value,
+                program: document.getElementById('program').value,
+                yearLevel: document.getElementById('yearLevel').value,
+                emailUpdates: document.getElementById('emailUpdates').checked,
+                createdAt: new Date().toISOString()
+            };
+            
+            // Simulate Firebase account creation
+            setTimeout(() => {
+                // Success animation
+                submitBtn.classList.add('bounce-success');
+                submitBtn.style.background = 'linear-gradient(135deg, #10B981, #059669)';
+                submitText.textContent = 'Account Created!';
+                submitText.classList.remove('hidden');
+                submitLoader.classList.add('hidden');
+                
+                // Store user data
+                localStorage.setItem('courseHubUser', JSON.stringify({
+                    ...formData,
+                    role: 'student',
+                    id: 'STU' + Date.now()
+                }));
+                
+                // Show success message
+                setTimeout(() => {
+                    // Create success overlay
+                    const successOverlay = document.createElement('div');
+                    successOverlay.className = 'fixed inset-0 bg-black/50 flex items-center justify-center z-50';
+                    successOverlay.innerHTML = `
+                        <div class="bg-white rounded-2xl p-8 max-w-md mx-4 text-center">
+                            <div class="w-16 h-16 bg-gradient-to-br from-success to-success-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-check text-2xl text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-text-primary mb-2">Welcome to CourseHub!</h3>
+                            <p class="text-text-secondary mb-6">Your account has been created successfully. You can now start exploring courses and building your schedule.</p>
+                            <button onclick="window.location.href='student_dashboard.html'" class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-3 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                                Go to Dashboard
+                            </button>
+                        </div>
+                    `;
+                    document.body.appendChild(successOverlay);
+                }, 1000);
+            }, 2000);
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStepDisplay();
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

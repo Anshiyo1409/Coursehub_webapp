@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weekly Schedule - CourseHub</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fcoursehub8411back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary-50 via-secondary-50 to-accent-50">
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-primary-200 to-secondary-200 rounded-full opacity-20 animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-accent-200 to-primary-200 rounded-full opacity-15 animate-pulse" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-secondary-100 to-accent-100 rounded-full opacity-10 animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 px-4 py-6 bg-white/80 backdrop-blur-sm border-b border-white/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gradient">CourseHub</h1>
+                        <p class="text-xs text-text-secondary">Smart Course Registration</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="student_dashboard.html" class="text-text-secondary hover:text-primary transition-colors duration-200">
+                        <i class="fas fa-home mr-2"></i>Dashboard
+                    </a>
+                    <a href="course_catalog.html" class="text-text-secondary hover:text-primary transition-colors duration-200">
+                        <i class="fas fa-book-open mr-2"></i>Catalog
+                    </a>
+                    <a href="weekly_schedule.html" class="text-primary font-medium">
+                        <i class="fas fa-calendar-alt mr-2"></i>Schedule
+                    </a>
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2 text-text-secondary hover:text-primary transition-colors duration-200">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Profile" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-modal border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                            <div class="py-2">
+                                <a href="javascript:void(0)" class="block px-4 py-2 text-sm text-text-secondary hover:bg-gray-50">Profile Settings</a>
+                                <a href="javascript:void(0)" class="block px-4 py-2 text-sm text-text-secondary hover:bg-gray-50">Notifications</a>
+                                <hr class="my-1" />
+                                <a href="login.html" class="block px-4 py-2 text-sm text-error hover:bg-error-50">Sign Out</a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 text-text-secondary hover:text-primary transition-colors duration-200" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="md:hidden mt-4 pb-4 border-t border-gray-200 hidden">
+                <div class="pt-4 space-y-2">
+                    <a href="student_dashboard.html" class="block px-4 py-2 text-text-secondary hover:text-primary transition-colors duration-200">
+                        <i class="fas fa-home mr-2"></i>Dashboard
+                    </a>
+                    <a href="course_catalog.html" class="block px-4 py-2 text-text-secondary hover:text-primary transition-colors duration-200">
+                        <i class="fas fa-book-open mr-2"></i>Catalog
+                    </a>
+                    <a href="weekly_schedule.html" class="block px-4 py-2 text-primary font-medium">
+                        <i class="fas fa-calendar-alt mr-2"></i>Schedule
+                    </a>
+                    <hr class="my-2" />
+                    <a href="javascript:void(0)" class="block px-4 py-2 text-text-secondary hover:text-primary transition-colors duration-200">Profile Settings</a>
+                    <a href="login.html" class="block px-4 py-2 text-error hover:text-error-600 transition-colors duration-200">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 px-4 py-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Schedule Header -->
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal p-6 border border-white/20 mb-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <!-- Title and Week Navigation -->
+                    <div class="flex items-center space-x-4">
+                        <div>
+                            <h2 class="text-2xl font-bold text-text-primary">Weekly Schedule</h2>
+                            <p class="text-text-secondary" id="currentWeekRange">August 26 - September 1, 2025</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="previousWeek()" class="p-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-all duration-200">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button onclick="nextWeek()" class="p-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-all duration-200">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <button onclick="goToToday()" class="px-3 py-1 text-sm bg-primary text-white rounded-lg hover:bg-primary-600 transition-colors duration-200">
+                                Today
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- View Toggle and Actions -->
+                    <div class="flex items-center space-x-4">
+                        <!-- View Toggle -->
+                        <div class="flex bg-gray-100 rounded-lg p-1">
+                            <button onclick="setView('day')" class="px-3 py-1 text-sm rounded-md transition-all duration-200 md:hidden" id="dayViewBtn">
+                                Day
+                            </button>
+                            <button onclick="setView('week')" class="px-3 py-1 text-sm rounded-md transition-all duration-200" id="weekViewBtn">
+                                Week
+                            </button>
+                            <button onclick="setView('month')" class="px-3 py-1 text-sm rounded-md transition-all duration-200 hidden lg:block" id="monthViewBtn">
+                                Month
+                            </button>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="flex items-center space-x-2">
+                            <button onclick="exportSchedule()" class="p-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-all duration-200" title="Export Schedule">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button onclick="printSchedule()" class="p-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-all duration-200" title="Print Schedule">
+                                <i class="fas fa-print"></i>
+                            </button>
+                            <a href="course_catalog.html" class="bg-gradient-to-r from-primary to-secondary text-white px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                                <i class="fas fa-plus mr-2"></i>Add Course
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Day Navigation -->
+                <div class="md:hidden mt-4">
+                    <div class="flex items-center justify-between">
+                        <button onclick="previousDay()" class="p-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-all duration-200">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h3 class="text-lg font-semibold text-text-primary" id="currentDayTitle">Monday, August 26</h3>
+                        <button onclick="nextDay()" class="p-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-all duration-200">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schedule Grid Container -->
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal border border-white/20 overflow-hidden">
+                <!-- Desktop/Tablet Schedule Grid -->
+                <div id="scheduleGrid" class="hidden md:block">
+                    <!-- Days Header -->
+                    <div class="grid grid-cols-8 border-b border-gray-200">
+                        <div class="p-4 bg-gray-50 border-r border-gray-200">
+                            <span class="text-sm font-medium text-text-secondary">Time</span>
+                        </div>
+                        <div class="p-4 text-center border-r border-gray-200" id="day-0">
+                            <div class="text-sm font-medium text-text-primary">Mon</div>
+                            <div class="text-xs text-text-secondary">26</div>
+                        </div>
+                        <div class="p-4 text-center border-r border-gray-200" id="day-1">
+                            <div class="text-sm font-medium text-text-primary">Tue</div>
+                            <div class="text-xs text-text-secondary">27</div>
+                        </div>
+                        <div class="p-4 text-center border-r border-gray-200" id="day-2">
+                            <div class="text-sm font-medium text-text-primary">Wed</div>
+                            <div class="text-xs text-text-secondary">28</div>
+                        </div>
+                        <div class="p-4 text-center border-r border-gray-200" id="day-3">
+                            <div class="text-sm font-medium text-text-primary">Thu</div>
+                            <div class="text-xs text-text-secondary">29</div>
+                        </div>
+                        <div class="p-4 text-center border-r border-gray-200" id="day-4">
+                            <div class="text-sm font-medium text-text-primary">Fri</div>
+                            <div class="text-xs text-text-secondary">30</div>
+                        </div>
+                        <div class="p-4 text-center border-r border-gray-200" id="day-5">
+                            <div class="text-sm font-medium text-text-primary">Sat</div>
+                            <div class="text-xs text-text-secondary">31</div>
+                        </div>
+                        <div class="p-4 text-center" id="day-6">
+                            <div class="text-sm font-medium text-text-primary">Sun</div>
+                            <div class="text-xs text-text-secondary">1</div>
+                        </div>
+                    </div>
+
+                    <!-- Time Slots Grid -->
+                    <div class="relative" id="timeGrid">
+                        <!-- Time slots will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Mobile Schedule View -->
+                <div id="mobileSchedule" class="md:hidden">
+                    <div class="p-4 border-b border-gray-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-text-primary" id="mobileDayTitle">Monday, August 26</h3>
+                            <div class="flex items-center space-x-2">
+                                <button onclick="previousMobileDay()" class="p-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-all duration-200">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button onclick="nextMobileDay()" class="p-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-all duration-200">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Day Schedule -->
+                    <div class="p-4" id="mobileDaySchedule">
+                        <!-- Mobile schedule content will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schedule Summary -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Today's Classes -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal p-6 border border-white/20">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-text-primary">Today's Classes</h3>
+                        <div class="w-3 h-3 bg-success rounded-full animate-pulse"></div>
+                    </div>
+                    <div class="space-y-3" id="todayClasses">
+                        <!-- Today's classes will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Upcoming Classes -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal p-6 border border-white/20">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-text-primary">Next Class</h3>
+                        <i class="fas fa-clock text-accent"></i>
+                    </div>
+                    <div id="nextClass">
+                        <!-- Next class will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Schedule Stats -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal p-6 border border-white/20">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-text-primary">This Week</h3>
+                        <i class="fas fa-chart-bar text-primary"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-text-secondary">Total Classes</span>
+                            <span class="font-semibold text-text-primary" id="totalClasses">12</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-text-secondary">Credit Hours</span>
+                            <span class="font-semibold text-text-primary" id="creditHours">15</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-text-secondary">Free Time</span>
+                            <span class="font-semibold text-success" id="freeTime">32h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Course Details Modal -->
+    <div id="courseModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl shadow-modal max-w-md w-full p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-text-primary" id="modalCourseTitle">Course Details</h3>
+                    <button onclick="closeCourseModal()" class="p-2 text-text-secondary hover:text-primary hover:bg-primary-50 rounded-lg transition-all duration-200">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="modalCourseContent">
+                    <!-- Course details will be populated by JavaScript -->
+                </div>
+                <div class="mt-6 flex space-x-3">
+                    <a href="course_details.html" class="flex-1 bg-primary text-white text-center py-2 px-4 rounded-lg font-medium hover:bg-primary-600 transition-colors duration-200">
+                        View Details
+                    </a>
+                    <button onclick="dropCourse()" class="flex-1 bg-error text-white py-2 px-4 rounded-lg font-medium hover:bg-error-600 transition-colors duration-200">
+                        Drop Course
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conflict Warning Modal -->
+    <div id="conflictModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl shadow-modal max-w-md w-full p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-error-100 rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-exclamation-triangle text-error text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-text-primary">Schedule Conflict</h3>
+                        <p class="text-text-secondary text-sm">Time overlap detected</p>
+                    </div>
+                </div>
+                <div id="conflictDetails" class="mb-6">
+                    <!-- Conflict details will be populated by JavaScript -->
+                </div>
+                <div class="flex space-x-3">
+                    <button onclick="closeConflictModal()" class="flex-1 bg-gray-200 text-text-primary py-2 px-4 rounded-lg font-medium hover:bg-gray-300 transition-colors duration-200">
+                        Cancel
+                    </button>
+                    <button onclick="resolveConflict()" class="flex-1 bg-primary text-white py-2 px-4 rounded-lg font-medium hover:bg-primary-600 transition-colors duration-200">
+                        Resolve
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Schedule data
+        let currentWeek = new Date();
+        let currentView = 'week';
+        let currentMobileDay = 0; // 0 = Monday, 6 = Sunday
+        
+        const courses = [
+            {
+                id: 'cs101',
+                name: 'Introduction to Computer Science',
+                instructor: 'Dr. Sarah Johnson',
+                location: 'Room 101',
+                time: '09:00-10:30',
+                days: ['Monday', 'Wednesday', 'Friday'],
+                color: 'bg-primary-100 border-primary-300 text-primary-800',
+                credits: 3
+            },
+            {
+                id: 'math201',
+                name: 'Calculus II',
+                instructor: 'Prof. Michael Chen',
+                location: 'Room 205',
+                time: '11:00-12:30',
+                days: ['Tuesday', 'Thursday'],
+                color: 'bg-secondary-100 border-secondary-300 text-secondary-800',
+                credits: 4
+            },
+            {
+                id: 'eng102',
+                name: 'English Composition',
+                instructor: 'Dr. Emily Davis',
+                location: 'Room 150',
+                time: '14:00-15:30',
+                days: ['Monday', 'Wednesday'],
+                color: 'bg-accent-100 border-accent-300 text-accent-800',
+                credits: 3
+            },
+            {
+                id: 'phys101',
+                name: 'Physics I',
+                instructor: 'Dr. Robert Wilson',
+                location: 'Lab 301',
+                time: '10:00-11:30',
+                days: ['Tuesday', 'Thursday'],
+                color: 'bg-success-100 border-success-300 text-success-800',
+                credits: 4
+            },
+            {
+                id: 'hist201',
+                name: 'World History',
+                instructor: 'Prof. Lisa Anderson',
+                location: 'Room 180',
+                time: '13:00-14:30',
+                days: ['Friday'],
+                color: 'bg-purple-100 border-purple-300 text-purple-800',
+                credits: 3
+            }
+        ];
+
+        // Initialize schedule
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSchedule();
+            updateWeekDisplay();
+            generateTimeGrid();
+            populateSchedule();
+            updateTodayClasses();
+            updateNextClass();
+            updateScheduleStats();
+            setActiveView('week');
+        });
+
+        function initializeSchedule() {
+            // Set current week to start of week (Monday)
+            const today = new Date();
+            const dayOfWeek = today.getDay();
+            const diff = today.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1);
+            currentWeek = new Date(today.setDate(diff));
+        }
+
+        function updateWeekDisplay() {
+            const startDate = new Date(currentWeek);
+            const endDate = new Date(currentWeek);
+            endDate.setDate(endDate.getDate() + 6);
+            
+            const options = { month: 'long', day: 'numeric' };
+            const startStr = startDate.toLocaleDateString('en-US', options);
+            const endStr = endDate.toLocaleDateString('en-US', options);
+            
+            document.getElementById('currentWeekRange').textContent = `${startStr} - ${endStr}, 2025`;
+            
+            // Update day headers
+            for (let i = 0; i < 7; i++) {
+                const dayDate = new Date(currentWeek);
+                dayDate.setDate(dayDate.getDate() + i);
+                const dayElement = document.getElementById(`day-${i}`);
+                if (dayElement) {
+                    const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+                    dayElement.innerHTML = `
+                        <div class="text-sm font-medium text-text-primary">${dayNames[i]}</div>
+                        <div class="text-xs text-text-secondary">${dayDate.getDate()}</div>
+                    `;
+                }
+            }
+            
+            updateMobileDayTitle();
+        }
+
+        function updateMobileDayTitle() {
+            const dayDate = new Date(currentWeek);
+            dayDate.setDate(dayDate.getDate() + currentMobileDay);
+            const dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            const options = { month: 'long', day: 'numeric' };
+            const dateStr = dayDate.toLocaleDateString('en-US', options);
+            
+            document.getElementById('currentDayTitle').textContent = `${dayNames[currentMobileDay]}, ${dateStr}`;
+            document.getElementById('mobileDayTitle').textContent = `${dayNames[currentMobileDay]}, ${dateStr}`;
+        }
+
+        function generateTimeGrid() {
+            const timeGrid = document.getElementById('timeGrid');
+            const startHour = 8;
+            const endHour = 20;
+            
+            timeGrid.innerHTML = '';
+            
+            for (let hour = startHour; hour <= endHour; hour++) {
+                const timeSlot = document.createElement('div');
+                timeSlot.className = 'grid grid-cols-8 border-b border-gray-100 min-h-16';
+                
+                // Time label
+                const timeLabel = document.createElement('div');
+                timeLabel.className = 'p-2 bg-gray-50 border-r border-gray-200 flex items-center';
+                timeLabel.innerHTML = `<span class="text-sm text-text-secondary">${hour}:00</span>`;
+                timeSlot.appendChild(timeLabel);
+                
+                // Day columns
+                for (let day = 0; day < 7; day++) {
+                    const dayColumn = document.createElement('div');
+                    dayColumn.className = 'border-r border-gray-100 relative p-1 hover:bg-gray-50 transition-colors duration-200';
+                    dayColumn.setAttribute('data-day', day);
+                    dayColumn.setAttribute('data-hour', hour);
+                    dayColumn.onclick = () => addCourseToSlot(day, hour);
+                    
+                    // Add plus icon for empty slots
+                    const addIcon = document.createElement('div');
+                    addIcon.className = 'absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-200 cursor-pointer';
+                    addIcon.innerHTML = '<i class="fas fa-plus text-text-secondary text-sm"></i>';
+                    dayColumn.appendChild(addIcon);
+                    
+                    timeSlot.appendChild(dayColumn);
+                }
+                
+                timeGrid.appendChild(timeSlot);
+            }
+        }
+
+        function populateSchedule() {
+            const dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            
+            courses.forEach(course => {
+                course.days.forEach(dayName => {
+                    const dayIndex = dayNames.indexOf(dayName);
+                    if (dayIndex !== -1) {
+                        const [startTime, endTime] = course.time.split('-');
+                        const startHour = parseInt(startTime.split(':')[0]);
+                        const duration = calculateDuration(startTime, endTime);
+                        
+                        createCourseBlock(course, dayIndex, startHour, duration);
+                    }
+                });
+            });
+            
+            populateMobileSchedule();
+        }
+
+        function createCourseBlock(course, dayIndex, startHour, duration) {
+            const dayColumn = document.querySelector(`[data-day="${dayIndex}"][data-hour="${startHour}"]`);
+            if (!dayColumn) return;
+            
+            const courseBlock = document.createElement('div');
+            courseBlock.className = `absolute inset-1 ${course.color} border-2 rounded-lg p-2 cursor-pointer hover:shadow-lg transition-all duration-200 z-10`;
+            courseBlock.style.height = `${duration * 64 - 8}px`; // 64px per hour minus padding
+            courseBlock.onclick = (e) => {
+                e.stopPropagation();
+                showCourseModal(course);
+            };
+            
+            courseBlock.innerHTML = `
+                <div class="text-xs font-semibold truncate">${course.name}</div>
+                <div class="text-xs opacity-75 truncate">${course.instructor}</div>
+                <div class="text-xs opacity-75">${course.location}</div>
+                <div class="text-xs opacity-75">${course.time}</div>
+            `;
+            
+            dayColumn.appendChild(courseBlock);
+        }
+
+        function populateMobileSchedule() {
+            const dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            const currentDayName = dayNames[currentMobileDay];
+            const daySchedule = document.getElementById('mobileDaySchedule');
+            
+            const dayCourses = courses.filter(course => course.days.includes(currentDayName));
+            
+            if (dayCourses.length === 0) {
+                daySchedule.innerHTML = `
+                    <div class="text-center py-8">
+                        <i class="fas fa-calendar-times text-4xl text-text-secondary mb-4"></i>
+                        <p class="text-text-secondary">No classes scheduled for this day</p>
+                        <a href="course_catalog.html" class="inline-block mt-4 bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-600 transition-colors duration-200">
+                            Browse Courses
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Sort courses by time
+            dayCourses.sort((a, b) => {
+                const timeA = parseInt(a.time.split(':')[0]);
+                const timeB = parseInt(b.time.split(':')[0]);
+                return timeA - timeB;
+            });
+            
+            daySchedule.innerHTML = dayCourses.map(course => `
+                <div class="bg-white rounded-lg border-2 ${course.color} p-4 mb-4 cursor-pointer hover:shadow-lg transition-all duration-200" onclick="showCourseModal(${JSON.stringify(course).replace(/"/g, '&quot;')})">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="font-semibold text-text-primary">${course.name}</h4>
+                        <span class="text-sm font-medium">${course.time}</span>
+                    </div>
+                    <div class="text-sm text-text-secondary mb-1">
+                        <i class="fas fa-user mr-2"></i>${course.instructor}
+                    </div>
+                    <div class="text-sm text-text-secondary">
+                        <i class="fas fa-map-marker-alt mr-2"></i>${course.location}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function calculateDuration(startTime, endTime) {
+            const start = parseInt(startTime.split(':')[0]) + parseInt(startTime.split(':')[1]) / 60;
+            const end = parseInt(endTime.split(':')[0]) + parseInt(endTime.split(':')[1]) / 60;
+            return end - start;
+        }
+
+        function showCourseModal(course) {
+            const modal = document.getElementById('courseModal');
+            const title = document.getElementById('modalCourseTitle');
+            const content = document.getElementById('modalCourseContent');
+            
+            title.textContent = course.name;
+            content.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex items-center">
+                        <i class="fas fa-user w-5 text-text-secondary mr-3"></i>
+                        <span class="text-text-primary">${course.instructor}</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-map-marker-alt w-5 text-text-secondary mr-3"></i>
+                        <span class="text-text-primary">${course.location}</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-clock w-5 text-text-secondary mr-3"></i>
+                        <span class="text-text-primary">${course.time}</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-calendar w-5 text-text-secondary mr-3"></i>
+                        <span class="text-text-primary">${course.days.join(', ')}</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-graduation-cap w-5 text-text-secondary mr-3"></i>
+                        <span class="text-text-primary">${course.credits} Credits</span>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeCourseModal() {
+            document.getElementById('courseModal').classList.add('hidden');
+        }
+
+        function dropCourse() {
+            // Simulate course dropping
+            const modal = document.getElementById('courseModal');
+            modal.classList.add('hidden');
+            
+            // Show success message
+            showNotification('Course dropped successfully', 'success');
+            
+            // Refresh schedule (in real app, this would update the database)
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
+        }
+
+        function addCourseToSlot(day, hour) {
+            // Redirect to course catalog with pre-selected time slot
+            window.location.href = `course_catalog.html?day=${day}&hour=${hour}`;
+        }
+
+        function updateTodayClasses() {
+            const today = new Date().getDay();
+            const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const todayName = dayNames[today];
+            
+            const todayClasses = courses.filter(course => course.days.includes(todayName));
+            const container = document.getElementById('todayClasses');
+            
+            if (todayClasses.length === 0) {
+                container.innerHTML = '<p class="text-text-secondary text-sm">No classes today</p>';
+                return;
+            }
+            
+            container.innerHTML = todayClasses.map(course => `
+                <div class="flex items-center space-x-3 p-2 bg-gray-50 rounded-lg">
+                    <div class="w-3 h-3 ${course.color.split(' ')[0]} rounded-full"></div>
+                    <div class="flex-1">
+                        <div class="text-sm font-medium text-text-primary">${course.name}</div>
+                        <div class="text-xs text-text-secondary">${course.time} • ${course.location}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateNextClass() {
+            const container = document.getElementById('nextClass');
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentDay = now.getDay();
+            const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            
+            // Find next class
+            let nextClass = null;
+            let minTimeDiff = Infinity;
+            
+            courses.forEach(course => {
+                course.days.forEach(dayName => {
+                    const dayIndex = dayNames.indexOf(dayName);
+                    const courseHour = parseInt(course.time.split(':')[0]);
+                    
+                    let timeDiff;
+                    if (dayIndex === currentDay && courseHour > currentHour) {
+                        timeDiff = courseHour - currentHour;
+                    } else if (dayIndex > currentDay) {
+                        timeDiff = (dayIndex - currentDay) * 24 + courseHour - currentHour;
+                    } else {
+                        timeDiff = (7 - currentDay + dayIndex) * 24 + courseHour - currentHour;
+                    }
+                    
+                    if (timeDiff > 0 && timeDiff < minTimeDiff) {
+                        minTimeDiff = timeDiff;
+                        nextClass = { ...course, dayName, timeDiff };
+                    }
+                });
+            });
+            
+            if (nextClass) {
+                const hoursUntil = Math.floor(nextClass.timeDiff);
+                const timeText = hoursUntil < 24 ? `in ${hoursUntil}h` : `${nextClass.dayName}`;
+                
+                container.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 ${nextClass.color.split(' ')[0]} rounded-lg flex items-center justify-center">
+                            <i class="fas fa-book text-white text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-sm font-medium text-text-primary">${nextClass.name}</div>
+                            <div class="text-xs text-text-secondary">${nextClass.time} • ${timeText}</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = '<p class="text-text-secondary text-sm">No upcoming classes</p>';
+            }
+        }
+
+        function updateScheduleStats() {
+            const totalClasses = courses.reduce((sum, course) => sum + course.days.length, 0);
+            const creditHours = courses.reduce((sum, course) => sum + course.credits, 0);
+            
+            document.getElementById('totalClasses').textContent = totalClasses;
+            document.getElementById('creditHours').textContent = creditHours;
+            
+            // Calculate free time (simplified)
+            const busyHours = courses.reduce((sum, course) => {
+                const duration = calculateDuration(...course.time.split('-'));
+                return sum + (duration * course.days.length);
+            }, 0);
+            const freeHours = (7 * 12) - busyHours; // 7 days, 12 hours per day (8am-8pm)
+            document.getElementById('freeTime').textContent = `${Math.round(freeHours)}h`;
+        }
+
+        // Navigation functions
+        function previousWeek() {
+            currentWeek.setDate(currentWeek.getDate() - 7);
+            updateWeekDisplay();
+        }
+
+        function nextWeek() {
+            currentWeek.setDate(currentWeek.getDate() + 7);
+            updateWeekDisplay();
+        }
+
+        function goToToday() {
+            initializeSchedule();
+            updateWeekDisplay();
+        }
+
+        function previousDay() {
+            currentMobileDay = currentMobileDay > 0 ? currentMobileDay - 1 : 6;
+            updateMobileDayTitle();
+            populateMobileSchedule();
+        }
+
+        function nextDay() {
+            currentMobileDay = currentMobileDay < 6 ? currentMobileDay + 1 : 0;
+            updateMobileDayTitle();
+            populateMobileSchedule();
+        }
+
+        function previousMobileDay() {
+            previousDay();
+        }
+
+        function nextMobileDay() {
+            nextDay();
+        }
+
+        function setView(view) {
+            currentView = view;
+            setActiveView(view);
+            
+            if (view === 'day') {
+                document.getElementById('scheduleGrid').classList.add('hidden');
+                document.getElementById('mobileSchedule').classList.remove('hidden');
+            } else {
+                document.getElementById('scheduleGrid').classList.remove('hidden');
+                document.getElementById('mobileSchedule').classList.add('hidden');
+            }
+        }
+
+        function setActiveView(view) {
+            const buttons = ['dayViewBtn', 'weekViewBtn', 'monthViewBtn'];
+            buttons.forEach(btnId => {
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    if (btnId.includes(view)) {
+                        btn.classList.add('bg-white', 'text-primary', 'shadow-sm');
+                        btn.classList.remove('text-text-secondary');
+                    } else {
+                        btn.classList.remove('bg-white', 'text-primary', 'shadow-sm');
+                        btn.classList.add('text-text-secondary');
+                    }
+                }
+            });
+        }
+
+        // Utility functions
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function exportSchedule() {
+            showNotification('Schedule exported successfully', 'success');
+        }
+
+        function printSchedule() {
+            window.print();
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-modal max-w-sm ${
+                type === 'success' ? 'bg-success text-white' : 
+                type === 'error' ? 'bg-error text-white' : 
+                'bg-primary text-white'
+            }`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas ${type === 'success' ? 'fa-check' : type === 'error' ? 'fa-times' : 'fa-info'} mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function closeConflictModal() {
+            document.getElementById('conflictModal').classList.add('hidden');
+        }
+
+        function resolveConflict() {
+            closeConflictModal();
+            showNotification('Conflict resolved', 'success');
+        }
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

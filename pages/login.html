@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - CourseHub</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fcoursehub8411back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary-50 via-secondary-50 to-accent-50">
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-primary-200 to-secondary-200 rounded-full opacity-20 animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-accent-200 to-primary-200 rounded-full opacity-15 animate-pulse" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-secondary-100 to-accent-100 rounded-full opacity-10 animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 px-4 py-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gradient">CourseHub</h1>
+                        <p class="text-xs text-text-secondary">Smart Course Registration</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="course_catalog.html" class="text-text-secondary hover:text-primary transition-colors duration-200">
+                        <i class="fas fa-book-open mr-2"></i>Catalog
+                    </a>
+                    <a href="register.html" class="bg-gradient-to-r from-primary to-secondary text-white px-4 py-2 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                        Sign Up
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-8">
+        <div class="w-full max-w-md">
+            <!-- Login Card -->
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal p-8 border border-white/20">
+                <!-- Welcome Section -->
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-graduation-cap text-2xl text-white"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-text-primary mb-2">Welcome Back!</h2>
+                    <p class="text-text-secondary">Sign in to access your course dashboard</p>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="space-y-6">
+                    <!-- Email Field -->
+                    <div class="space-y-2">
+                        <label for="email" class="block text-sm font-medium text-text-primary">
+                            <i class="fas fa-envelope mr-2 text-primary"></i>Email Address
+                        </label>
+                        <div class="relative">
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-white/50 backdrop-blur-sm" placeholder="student@coursehub.edu" required />
+                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                <i class="fas fa-check text-success opacity-0 transition-opacity duration-200" id="emailValid"></i>
+                            </div>
+                        </div>
+                        <div class="text-sm text-error opacity-0 transition-opacity duration-200" id="emailError">
+                            Please enter a valid email address
+                        </div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="space-y-2">
+                        <label for="password" class="block text-sm font-medium text-text-primary">
+                            <i class="fas fa-lock mr-2 text-primary"></i>Password
+                        </label>
+                        <div class="relative">
+                            <input type="password" id="password" name="password" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-white/50 backdrop-blur-sm pr-12" placeholder="Enter your password" required />
+                            <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center" onclick="togglePassword()">
+                                <i class="fas fa-eye text-text-secondary hover:text-primary transition-colors duration-200" id="passwordToggle"></i>
+                            </button>
+                        </div>
+                        <div class="text-sm text-error opacity-0 transition-opacity duration-200" id="passwordError">
+                            Password must be at least 6 characters long
+                        </div>
+                    </div>
+
+                    <!-- Remember Me & Forgot Password -->
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary" />
+                            <span class="ml-2 text-sm text-text-secondary">Remember me</span>
+                        </label>
+                        <a href="javascript:void(0)" class="text-sm text-primary hover:text-primary-600 transition-colors duration-200">
+                            Forgot password?
+                        </a>
+                    </div>
+
+                    <!-- Sign In Button -->
+                    <button type="submit" class="w-full bg-gradient-to-r from-primary to-secondary text-white py-3 px-4 rounded-lg font-medium hover:shadow-lg transform hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center justify-center" id="signInBtn">
+                        <span id="signInText">Sign In</span>
+                        <div class="hidden ml-2" id="signInLoader">
+                            <div class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                        </div>
+                    </button>
+
+                    <!-- Demo Credentials -->
+                    <div class="bg-accent-50 border border-accent-200 rounded-lg p-4 mt-6">
+                        <h4 class="text-sm font-medium text-accent-800 mb-2">
+                            <i class="fas fa-info-circle mr-2"></i>Demo Credentials
+                        </h4>
+                        <div class="space-y-1 text-xs text-accent-700">
+                            <p><strong>Student:</strong> student@coursehub.edu / password123</p>
+                            <p><strong>Advisor:</strong> advisor@coursehub.edu / advisor456</p>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Social Login Options -->
+                <div class="mt-8">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-200"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-white text-text-secondary">Or continue with</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 grid grid-cols-2 gap-3">
+                        <button class="w-full inline-flex justify-center py-2 px-4 border border-gray-200 rounded-lg bg-white text-sm font-medium text-text-secondary hover:bg-gray-50 transition-colors duration-200">
+                            <i class="fab fa-google text-red-500 mr-2"></i>
+                            Google
+                        </button>
+                        <button class="w-full inline-flex justify-center py-2 px-4 border border-gray-200 rounded-lg bg-white text-sm font-medium text-text-secondary hover:bg-gray-50 transition-colors duration-200">
+                            <i class="fab fa-microsoft text-blue-500 mr-2"></i>
+                            Microsoft
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sign Up Link -->
+                <div class="mt-8 text-center">
+                    <p class="text-text-secondary">
+                        Don't have an account? 
+                        <a href="register.html" class="text-primary hover:text-primary-600 font-medium transition-colors duration-200">
+                            Create one now
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Trust Indicators -->
+            <div class="mt-8 text-center">
+                <div class="flex items-center justify-center space-x-4 text-xs text-text-secondary">
+                    <div class="flex items-center">
+                        <i class="fas fa-shield-alt text-success mr-1"></i>
+                        SSL Secured
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-lock text-success mr-1"></i>
+                        256-bit Encryption
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-user-shield text-success mr-1"></i>
+                        FERPA Compliant
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 px-4 py-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center text-sm text-text-secondary">
+                <p>&copy; 2025 CourseHub. All Rights Reserved.</p>
+                <div class="mt-2 space-x-4">
+                    <a href="javascript:void(0)" class="hover:text-primary transition-colors duration-200">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-colors duration-200">Terms of Service</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-colors duration-200">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form validation and authentication
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const signInBtn = document.getElementById('signInBtn');
+            const signInText = document.getElementById('signInText');
+            const signInLoader = document.getElementById('signInLoader');
+            
+            // Show loading state
+            signInText.classList.add('hidden');
+            signInLoader.classList.remove('hidden');
+            signInBtn.disabled = true;
+            
+            // Simulate Firebase authentication
+            setTimeout(() => {
+                // Demo credentials check
+                const validCredentials = [
+                    { email: 'student@coursehub.edu', password: 'password123', role: 'student' },
+                    { email: 'advisor@coursehub.edu', password: 'advisor456', role: 'advisor' }
+                ];
+                
+                const user = validCredentials.find(cred => cred.email === email && cred.password === password);
+                
+                if (user) {
+                    // Success animation
+                    signInBtn.classList.add('bounce-success');
+                    signInBtn.style.background = 'linear-gradient(135deg, #10B981, #059669)';
+                    signInText.textContent = 'Success!';
+                    signInText.classList.remove('hidden');
+                    signInLoader.classList.add('hidden');
+                    
+                    // Store user session
+                    localStorage.setItem('courseHubUser', JSON.stringify(user));
+                    
+                    // Redirect to dashboard
+                    setTimeout(() => {
+                        window.location.href = 'student_dashboard.html';
+                    }, 1000);
+                } else {
+                    // Error state
+                    signInBtn.classList.add('shake-conflict');
+                    signInBtn.style.background = 'linear-gradient(135deg, #EF4444, #DC2626)';
+                    signInText.textContent = 'Invalid credentials';
+                    signInText.classList.remove('hidden');
+                    signInLoader.classList.add('hidden');
+                    signInBtn.disabled = false;
+                    
+                    // Reset after 2 seconds
+                    setTimeout(() => {
+                        signInBtn.classList.remove('shake-conflict');
+                        signInBtn.style.background = '';
+                        signInText.textContent = 'Sign In';
+                    }, 2000);
+                }
+            }, 1500);
+        });
+        
+        // Real-time validation
+        document.getElementById('email').addEventListener('input', function(e) {
+            const email = e.target.value;
+            const emailValid = document.getElementById('emailValid');
+            const emailError = document.getElementById('emailError');
+            
+            if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                emailValid.style.opacity = '1';
+                emailError.style.opacity = '0';
+                e.target.style.borderColor = '#10B981';
+            } else if (email) {
+                emailValid.style.opacity = '0';
+                emailError.style.opacity = '1';
+                e.target.style.borderColor = '#EF4444';
+            } else {
+                emailValid.style.opacity = '0';
+                emailError.style.opacity = '0';
+                e.target.style.borderColor = '';
+            }
+        });
+        
+        document.getElementById('password').addEventListener('input', function(e) {
+            const password = e.target.value;
+            const passwordError = document.getElementById('passwordError');
+            
+            if (password && password.length < 6) {
+                passwordError.style.opacity = '1';
+                e.target.style.borderColor = '#EF4444';
+            } else {
+                passwordError.style.opacity = '0';
+                e.target.style.borderColor = password ? '#10B981' : '';
+            }
+        });
+        
+        // Password toggle
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const passwordToggle = document.getElementById('passwordToggle');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordToggle.classList.remove('fa-eye');
+                passwordToggle.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                passwordToggle.classList.remove('fa-eye-slash');
+                passwordToggle.classList.add('fa-eye');
+            }
+        }
+        
+        // Auto-fill demo credentials
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            const user = localStorage.getItem('courseHubUser');
+            if (user) {
+                window.location.href = 'student_dashboard.html';
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

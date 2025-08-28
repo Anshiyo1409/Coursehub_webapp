@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard - CourseHub</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fcoursehub8411back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary-50 via-secondary-50 to-accent-50">
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-primary-200 to-secondary-200 rounded-full opacity-20 animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-accent-200 to-primary-200 rounded-full opacity-15 animate-pulse" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-secondary-100 to-accent-100 rounded-full opacity-10 animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 px-4 py-6 bg-white/80 backdrop-blur-sm border-b border-white/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gradient">CourseHub</h1>
+                        <p class="text-xs text-text-secondary">Student Dashboard</p>
+                    </div>
+                </div>
+
+                <!-- User Profile & Navigation -->
+                <div class="flex items-center space-x-4">
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button class="p-2 text-text-secondary hover:text-primary transition-colors duration-200 relative" id="notificationBtn">
+                            <i class="fas fa-bell text-lg"></i>
+                            <span class="absolute -top-1 -right-1 w-5 h-5 bg-error text-white text-xs rounded-full flex items-center justify-center" id="notificationCount">3</span>
+                        </button>
+                        
+                        <!-- Notification Dropdown -->
+                        <div class="absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-modal border border-gray-100 opacity-0 invisible transition-all duration-200" id="notificationDropdown">
+                            <div class="p-4 border-b border-gray-100">
+                                <h3 class="font-semibold text-text-primary">Notifications</h3>
+                            </div>
+                            <div class="max-h-64 overflow-y-auto">
+                                <div class="p-3 border-b border-gray-50 hover:bg-gray-50 transition-colors duration-200">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                                        <div class="flex-1">
+                                            <p class="text-sm text-text-primary font-medium">Assignment Due Soon</p>
+                                            <p class="text-xs text-text-secondary">CS 101 - Programming Basics assignment due in 2 days</p>
+                                            <p class="text-xs text-text-secondary mt-1">2 hours ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-3 border-b border-gray-50 hover:bg-gray-50 transition-colors duration-200">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-2 h-2 bg-accent rounded-full mt-2 flex-shrink-0"></div>
+                                        <div class="flex-1">
+                                            <p class="text-sm text-text-primary font-medium">Schedule Change</p>
+                                            <p class="text-xs text-text-secondary">MATH 201 moved to Room 305 for tomorrow's class</p>
+                                            <p class="text-xs text-text-secondary mt-1">5 hours ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-3 hover:bg-gray-50 transition-colors duration-200">
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-2 h-2 bg-success rounded-full mt-2 flex-shrink-0"></div>
+                                        <div class="flex-1">
+                                            <p class="text-sm text-text-primary font-medium">Registration Confirmed</p>
+                                            <p class="text-xs text-text-secondary">Successfully enrolled in ENG 102 - Advanced Writing</p>
+                                            <p class="text-xs text-text-secondary mt-1">1 day ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-3 border-t border-gray-100">
+                                <button class="w-full text-center text-sm text-primary hover:text-primary-600 transition-colors duration-200">
+                                    View All Notifications
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Avatar -->
+                    <div class="relative">
+                        <button class="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-50 transition-colors duration-200" id="userMenuBtn">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop&ixlib=rb-4.0.3" alt="User Avatar" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                            <div class="hidden md:block text-left">
+                                <p class="text-sm font-medium text-text-primary">Alex Johnson</p>
+                                <p class="text-xs text-text-secondary">Computer Science</p>
+                            </div>
+                            <i class="fas fa-chevron-down text-xs text-text-secondary"></i>
+                        </button>
+                        
+                        <!-- User Menu Dropdown -->
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-modal border border-gray-100 opacity-0 invisible transition-all duration-200" id="userMenuDropdown">
+                            <div class="p-2">
+                                <a href="javascript:void(0)" class="flex items-center space-x-2 px-3 py-2 text-sm text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md transition-colors duration-200">
+                                    <i class="fas fa-user-circle w-4"></i>
+                                    <span>Profile Settings</span>
+                                </a>
+                                <a href="javascript:void(0)" class="flex items-center space-x-2 px-3 py-2 text-sm text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md transition-colors duration-200">
+                                    <i class="fas fa-cog w-4"></i>
+                                    <span>Preferences</span>
+                                </a>
+                                <a href="javascript:void(0)" class="flex items-center space-x-2 px-3 py-2 text-sm text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md transition-colors duration-200">
+                                    <i class="fas fa-question-circle w-4"></i>
+                                    <span>Help & Support</span>
+                                </a>
+                                <hr class="my-2" />
+                                <button onclick="logout()" class="flex items-center space-x-2 px-3 py-2 text-sm text-error hover:bg-error-50 rounded-md transition-colors duration-200 w-full text-left">
+                                    <i class="fas fa-sign-out-alt w-4"></i>
+                                    <span>Sign Out</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 py-8">
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                <div>
+                    <h2 class="text-3xl font-bold text-text-primary mb-2">Welcome back, Alex! 👋</h2>
+                    <p class="text-text-secondary">Here's what's happening with your courses today</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <div class="text-right">
+                        <p class="text-sm text-text-secondary">Current Semester</p>
+                        <p class="text-lg font-semibold text-text-primary">Spring 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-2xl font-bold text-primary">5</p>
+                        <p class="text-sm text-text-secondary">Enrolled Courses</p>
+                    </div>
+                    <div class="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-book text-primary"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-2xl font-bold text-success">15</p>
+                        <p class="text-sm text-text-secondary">Credit Hours</p>
+                    </div>
+                    <div class="w-10 h-10 bg-success-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-clock text-success"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-2xl font-bold text-accent">3.8</p>
+                        <p class="text-sm text-text-secondary">Current GPA</p>
+                    </div>
+                    <div class="w-10 h-10 bg-accent-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-star text-accent"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white/80 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-2xl font-bold text-secondary">2</p>
+                        <p class="text-sm text-text-secondary">Due This Week</p>
+                    </div>
+                    <div class="w-10 h-10 bg-secondary-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-tasks text-secondary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Upcoming Classes -->
+                <section class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-text-primary flex items-center">
+                            <i class="fas fa-calendar-alt text-primary mr-3"></i>
+                            Upcoming Classes
+                        </h3>
+                        <a href="weekly_schedule.html" class="text-primary hover:text-primary-600 text-sm font-medium transition-colors duration-200">
+                            View Full Schedule
+                        </a>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Next Class -->
+                        <div class="bg-gradient-to-r from-primary-50 to-secondary-50 rounded-lg p-4 border-l-4 border-primary">
+                            <div class="flex items-center justify-between">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <h4 class="font-semibold text-text-primary">CS 101 - Programming Basics</h4>
+                                        <span class="bg-primary text-white text-xs px-2 py-1 rounded-full">Next</span>
+                                    </div>
+                                    <div class="flex items-center space-x-4 text-sm text-text-secondary">
+                                        <span><i class="fas fa-clock mr-1"></i>2:00 PM - 3:30 PM</span>
+                                        <span><i class="fas fa-map-marker-alt mr-1"></i>Room 204</span>
+                                        <span><i class="fas fa-user mr-1"></i>Dr. Smith</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-lg font-bold text-primary" id="nextClassCountdown">45m</div>
+                                    <div class="text-xs text-text-secondary">remaining</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Today's Remaining Classes -->
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-semibold text-text-primary">MATH 201 - Calculus II</h4>
+                                <span class="text-sm text-text-secondary">Today</span>
+                            </div>
+                            <div class="flex items-center space-x-4 text-sm text-text-secondary">
+                                <span><i class="fas fa-clock mr-1"></i>4:00 PM - 5:30 PM</span>
+                                <span><i class="fas fa-map-marker-alt mr-1"></i>Room 305</span>
+                                <span><i class="fas fa-user mr-1"></i>Prof. Johnson</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-semibold text-text-primary">ENG 102 - Advanced Writing</h4>
+                                <span class="text-sm text-text-secondary">Tomorrow</span>
+                            </div>
+                            <div class="flex items-center space-x-4 text-sm text-text-secondary">
+                                <span><i class="fas fa-clock mr-1"></i>10:00 AM - 11:30 AM</span>
+                                <span><i class="fas fa-map-marker-alt mr-1"></i>Room 150</span>
+                                <span><i class="fas fa-user mr-1"></i>Dr. Williams</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Registered Courses -->
+                <section class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-text-primary flex items-center">
+                            <i class="fas fa-graduation-cap text-primary mr-3"></i>
+                            My Courses
+                        </h3>
+                        <a href="course_catalog.html" class="text-primary hover:text-primary-600 text-sm font-medium transition-colors duration-200">
+                            Browse Catalog
+                        </a>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Course Card 1 -->
+                        <div class="course-card group">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-text-primary group-hover:text-primary transition-colors duration-200">CS 101</h4>
+                                    <p class="text-sm text-text-secondary">Programming Basics</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-success-100 text-success text-xs px-2 py-1 rounded-full">3 Credits</span>
+                                    <button class="text-text-secondary hover:text-error transition-colors duration-200" title="Drop Course">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="flex items-center justify-between text-sm mb-1">
+                                    <span class="text-text-secondary">Progress</span>
+                                    <span class="text-text-primary font-medium">85%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-primary to-secondary h-2 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-text-secondary">Next Assignment</span>
+                                <span class="text-error font-medium">Due in 2 days</span>
+                            </div>
+                        </div>
+
+                        <!-- Course Card 2 -->
+                        <div class="course-card group">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-text-primary group-hover:text-primary transition-colors duration-200">MATH 201</h4>
+                                    <p class="text-sm text-text-secondary">Calculus II</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-success-100 text-success text-xs px-2 py-1 rounded-full">4 Credits</span>
+                                    <button class="text-text-secondary hover:text-error transition-colors duration-200" title="Drop Course">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="flex items-center justify-between text-sm mb-1">
+                                    <span class="text-text-secondary">Progress</span>
+                                    <span class="text-text-primary font-medium">72%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-accent to-accent-600 h-2 rounded-full" style="width: 72%"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-text-secondary">Next Exam</span>
+                                <span class="text-warning font-medium">March 15</span>
+                            </div>
+                        </div>
+
+                        <!-- Course Card 3 -->
+                        <div class="course-card group">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-text-primary group-hover:text-primary transition-colors duration-200">ENG 102</h4>
+                                    <p class="text-sm text-text-secondary">Advanced Writing</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-success-100 text-success text-xs px-2 py-1 rounded-full">3 Credits</span>
+                                    <button class="text-text-secondary hover:text-error transition-colors duration-200" title="Drop Course">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="flex items-center justify-between text-sm mb-1">
+                                    <span class="text-text-secondary">Progress</span>
+                                    <span class="text-text-primary font-medium">91%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-success to-success-600 h-2 rounded-full" style="width: 91%"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-text-secondary">Next Assignment</span>
+                                <span class="text-success font-medium">Submitted</span>
+                            </div>
+                        </div>
+
+                        <!-- Course Card 4 -->
+                        <div class="course-card group">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-text-primary group-hover:text-primary transition-colors duration-200">HIST 150</h4>
+                                    <p class="text-sm text-text-secondary">World History</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="bg-success-100 text-success text-xs px-2 py-1 rounded-full">3 Credits</span>
+                                    <button class="text-text-secondary hover:text-error transition-colors duration-200" title="Drop Course">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="flex items-center justify-between text-sm mb-1">
+                                    <span class="text-text-secondary">Progress</span>
+                                    <span class="text-text-primary font-medium">68%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-secondary to-secondary-600 h-2 rounded-full" style="width: 68%"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-text-secondary">Next Quiz</span>
+                                <span class="text-accent font-medium">Tomorrow</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-8">
+                <!-- Academic Summary -->
+                <section class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                    <h3 class="text-xl font-bold text-text-primary mb-6 flex items-center">
+                        <i class="fas fa-chart-line text-primary mr-3"></i>
+                        Academic Summary
+                    </h3>
+                    
+                    <!-- GPA Chart -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-text-secondary">Current GPA</span>
+                            <span class="text-lg font-bold text-primary">3.8</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-primary to-secondary h-3 rounded-full" style="width: 95%"></div>
+                        </div>
+                        <div class="flex justify-between text-xs text-text-secondary mt-1">
+                            <span>0.0</span>
+                            <span>4.0</span>
+                        </div>
+                    </div>
+
+                    <!-- Semester Progress -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-text-secondary">Semester Progress</span>
+                            <span class="text-sm font-medium text-text-primary">Week 8 of 16</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-accent to-accent-600 h-2 rounded-full" style="width: 50%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Credit Hours -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center p-3 bg-primary-50 rounded-lg">
+                            <div class="text-lg font-bold text-primary">15</div>
+                            <div class="text-xs text-text-secondary">Current Credits</div>
+                        </div>
+                        <div class="text-center p-3 bg-success-50 rounded-lg">
+                            <div class="text-lg font-bold text-success">45</div>
+                            <div class="text-xs text-text-secondary">Total Credits</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Actions -->
+                <section class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                    <h3 class="text-xl font-bold text-text-primary mb-6 flex items-center">
+                        <i class="fas fa-bolt text-primary mr-3"></i>
+                        Quick Actions
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        <a href="course_catalog.html" class="flex items-center space-x-3 p-3 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors duration-200 group">
+                            <div class="w-10 h-10 bg-primary text-white rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium text-text-primary">Add Courses</div>
+                                <div class="text-sm text-text-secondary">Browse catalog</div>
+                            </div>
+                        </a>
+                        
+                        <a href="weekly_schedule.html" class="flex items-center space-x-3 p-3 bg-secondary-50 hover:bg-secondary-100 rounded-lg transition-colors duration-200 group">
+                            <div class="w-10 h-10 bg-secondary text-white rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium text-text-primary">View Schedule</div>
+                                <div class="text-sm text-text-secondary">Weekly timetable</div>
+                            </div>
+                        </a>
+                        
+                        <button class="flex items-center space-x-3 p-3 bg-accent-50 hover:bg-accent-100 rounded-lg transition-colors duration-200 group w-full text-left">
+                            <div class="w-10 h-10 bg-accent text-white rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium text-text-primary">Check Grades</div>
+                                <div class="text-sm text-text-secondary">View transcript</div>
+                            </div>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Recent Activity -->
+                <section class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                    <h3 class="text-xl font-bold text-text-primary mb-6 flex items-center">
+                        <i class="fas fa-history text-primary mr-3"></i>
+                        Recent Activity
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-success-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-check text-success text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm text-text-primary font-medium">Assignment submitted</p>
+                                <p class="text-xs text-text-secondary">ENG 102 - Essay #3</p>
+                                <p class="text-xs text-text-secondary">2 hours ago</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-book text-primary text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm text-text-primary font-medium">Course enrolled</p>
+                                <p class="text-xs text-text-secondary">PHYS 101 - Physics I</p>
+                                <p class="text-xs text-text-secondary">Yesterday</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-accent-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-star text-accent text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm text-text-primary font-medium">Grade received</p>
+                                <p class="text-xs text-text-secondary">MATH 201 - Midterm: A-</p>
+                                <p class="text-xs text-text-secondary">2 days ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-sm border-t border-gray-200 md:hidden z-20">
+        <div class="flex items-center justify-around py-2">
+            <a href="student_dashboard.html" class="flex flex-col items-center py-2 px-3 text-primary">
+                <i class="fas fa-home text-lg"></i>
+                <span class="text-xs mt-1">Dashboard</span>
+            </a>
+            <a href="course_catalog.html" class="flex flex-col items-center py-2 px-3 text-text-secondary">
+                <i class="fas fa-search text-lg"></i>
+                <span class="text-xs mt-1">Catalog</span>
+            </a>
+            <a href="weekly_schedule.html" class="flex flex-col items-center py-2 px-3 text-text-secondary">
+                <i class="fas fa-calendar text-lg"></i>
+                <span class="text-xs mt-1">Schedule</span>
+            </a>
+            <button class="flex flex-col items-center py-2 px-3 text-text-secondary">
+                <i class="fas fa-user text-lg"></i>
+                <span class="text-xs mt-1">Profile</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="relative z-10 px-4 py-6 mt-16 md:mt-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center text-sm text-text-secondary">
+                <p>&copy; 2025 CourseHub. All Rights Reserved.</p>
+                <div class="mt-2 space-x-4">
+                    <a href="javascript:void(0)" class="hover:text-primary transition-colors duration-200">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-colors duration-200">Terms of Service</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-colors duration-200">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            const user = localStorage.getItem('courseHubUser');
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Initialize components
+            initializeDropdowns();
+            startCountdownTimer();
+            loadRealtimeData();
+        });
+
+        // Dropdown functionality
+        function initializeDropdowns() {
+            const notificationBtn = document.getElementById('notificationBtn');
+            const notificationDropdown = document.getElementById('notificationDropdown');
+            const userMenuBtn = document.getElementById('userMenuBtn');
+            const userMenuDropdown = document.getElementById('userMenuDropdown');
+
+            // Notification dropdown
+            notificationBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                notificationDropdown.classList.toggle('opacity-0');
+                notificationDropdown.classList.toggle('invisible');
+                userMenuDropdown.classList.add('opacity-0', 'invisible');
+            });
+
+            // User menu dropdown
+            userMenuBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                userMenuDropdown.classList.toggle('opacity-0');
+                userMenuDropdown.classList.toggle('invisible');
+                notificationDropdown.classList.add('opacity-0', 'invisible');
+            });
+
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function() {
+                notificationDropdown.classList.add('opacity-0', 'invisible');
+                userMenuDropdown.classList.add('opacity-0', 'invisible');
+            });
+        }
+
+        // Countdown timer for next class
+        function startCountdownTimer() {
+            const countdownElement = document.getElementById('nextClassCountdown');
+            let minutes = 45;
+
+            const timer = setInterval(() => {
+                if (minutes > 0) {
+                    minutes--;
+                    countdownElement.textContent = minutes + 'm';
+                } else {
+                    countdownElement.textContent = 'Now';
+                    clearInterval(timer);
+                    // Update UI to show class is starting
+                    updateClassStatus();
+                }
+            }, 60000); // Update every minute
+        }
+
+        // Update class status
+        function updateClassStatus() {
+            const nextClassCard = document.querySelector('.border-primary').parentElement;
+            nextClassCard.innerHTML = `
+                <div class="bg-gradient-to-r from-success-50 to-accent-50 rounded-lg p-4 border-l-4 border-success">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <h4 class="font-semibold text-text-primary">CS 101 - Programming Basics</h4>
+                                <span class="bg-success text-white text-xs px-2 py-1 rounded-full animate-pulse">In Progress</span>
+                            </div>
+                            <div class="flex items-center space-x-4 text-sm text-text-secondary">
+                                <span><i class="fas fa-clock mr-1"></i>2:00 PM - 3:30 PM</span>
+                                <span><i class="fas fa-map-marker-alt mr-1"></i>Room 204</span>
+                                <span><i class="fas fa-user mr-1"></i>Dr. Smith</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-success">Live</div>
+                            <div class="text-xs text-text-secondary">in session</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load real-time data
+        function loadRealtimeData() {
+            // Simulate real-time updates
+            setInterval(() => {
+                // Update notification count randomly
+                const notificationCount = document.getElementById('notificationCount');
+                const currentCount = parseInt(notificationCount.textContent);
+                if (Math.random() > 0.9) { // 10% chance to add notification
+                    notificationCount.textContent = currentCount + 1;
+                    notificationCount.classList.add('animate-bounce');
+                    setTimeout(() => {
+                        notificationCount.classList.remove('animate-bounce');
+                    }, 1000);
+                }
+            }, 30000); // Check every 30 seconds
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('courseHubUser');
+            window.location.href = 'login.html';
+        }
+
+        // Course card interactions
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.course-card')) {
+                const courseCard = e.target.closest('.course-card');
+                if (!e.target.closest('button')) {
+                    // Navigate to course details
+                    window.location.href = 'course_details.html';
+                }
+            }
+        });
+
+        // Drop course functionality
+        document.querySelectorAll('.fa-times').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const courseCard = this.closest('.course-card');
+                const courseName = courseCard.querySelector('h4').textContent;
+                
+                if (confirm(`Are you sure you want to drop ${courseName}?`)) {
+                    courseCard.classList.add('shake-conflict');
+                    setTimeout(() => {
+                        courseCard.style.opacity = '0';
+                        courseCard.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            courseCard.remove();
+                            // Update stats
+                            updateDashboardStats();
+                        }, 300);
+                    }, 500);
+                }
+            });
+        });
+
+        // Update dashboard stats after course changes
+        function updateDashboardStats() {
+            const enrolledCoursesElement = document.querySelector('.text-primary').parentElement.querySelector('.text-2xl');
+            const currentCount = parseInt(enrolledCoursesElement.textContent);
+            enrolledCoursesElement.textContent = currentCount - 1;
+            
+            // Update credit hours
+            const creditHoursElement = document.querySelector('.text-success').parentElement.querySelector('.text-2xl');
+            const currentCredits = parseInt(creditHoursElement.textContent);
+            creditHoursElement.textContent = currentCredits - 3; // Assuming 3 credit course
+        }
+
+        // Pull to refresh functionality for mobile
+        let startY = 0;
+        let pullDistance = 0;
+        const pullThreshold = 100;
+
+        document.addEventListener('touchstart', function(e) {
+            startY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchmove', function(e) {
+            if (window.scrollY === 0) {
+                pullDistance = e.touches[0].clientY - startY;
+                if (pullDistance > 0 && pullDistance < pullThreshold) {
+                    document.body.style.transform = `translateY(${pullDistance * 0.5}px)`;
+                    document.body.style.opacity = 1 - (pullDistance / pullThreshold) * 0.2;
+                }
+            }
+        });
+
+        document.addEventListener('touchend', function() {
+            if (pullDistance > pullThreshold) {
+                // Trigger refresh
+                location.reload();
+            } else {
+                document.body.style.transform = '';
+                document.body.style.opacity = '';
+            }
+            pullDistance = 0;
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

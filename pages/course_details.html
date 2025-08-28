@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Details - CourseHub</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fcoursehub8411back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary-50 via-secondary-50 to-accent-50">
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-primary-200 to-secondary-200 rounded-full opacity-20 animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-accent-200 to-primary-200 rounded-full opacity-15 animate-pulse" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-secondary-100 to-accent-100 rounded-full opacity-10 animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 px-4 py-6 bg-white/80 backdrop-blur-sm border-b border-white/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between">
+                <!-- Back Button & Breadcrumbs -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="history.back()" class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center text-white hover:shadow-lg transition-all duration-200">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <nav class="hidden md:flex items-center space-x-2 text-sm text-text-secondary">
+                        <a href="course_catalog.html" class="hover:text-primary transition-colors duration-200">Courses</a>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                        <a href="javascript:void(0)" class="hover:text-primary transition-colors duration-200">Computer Science</a>
+                        <i class="fas fa-chevron-right text-xs"></i>
+                        <span class="text-text-primary font-medium">CS 101</span>
+                    </nav>
+                </div>
+
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="text-xl font-bold text-gradient">CourseHub</h1>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="course_catalog.html" class="text-text-secondary hover:text-primary transition-colors duration-200">
+                        <i class="fas fa-book-open mr-2"></i>Catalog
+                    </a>
+                    <a href="student_dashboard.html" class="text-text-secondary hover:text-primary transition-colors duration-200">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="weekly_schedule.html" class="text-text-secondary hover:text-primary transition-colors duration-200">
+                        <i class="fas fa-calendar-alt mr-2"></i>Schedule
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Course Content -->
+                <div class="lg:col-span-2 space-y-8">
+                    <!-- Course Hero Section -->
+                    <section class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal p-8 border border-white/20">
+                        <div class="relative">
+                            <!-- Course Banner -->
+                            <div class="relative h-48 bg-gradient-to-r from-primary to-secondary rounded-xl overflow-hidden mb-6">
+                                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Computer Science Course" class="w-full h-full object-cover opacity-20" loading="lazy" onerror="this.src='https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                                <div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-secondary/80"></div>
+                                <div class="absolute bottom-4 left-4 text-white">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <span class="bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-medium">CS 101</span>
+                                        <span class="bg-accent/90 px-3 py-1 rounded-full text-sm font-medium text-white">3 Credits</span>
+                                    </div>
+                                    <h1 class="text-2xl md:text-3xl font-bold mb-2">Introduction to Computer Science</h1>
+                                    <p class="text-white/90">Fundamentals of programming and computational thinking</p>
+                                </div>
+                            </div>
+
+                            <!-- Course Meta Info -->
+                            <div class="flex flex-wrap items-center gap-4 mb-6">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Dr. Sarah Johnson" class="w-12 h-12 rounded-full object-cover border-2 border-primary" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2016/11/18/19/07/happy-1836445_1280.jpg'; this.onerror=null;" />
+                                    <div>
+                                        <p class="font-semibold text-text-primary">Dr. Sarah Johnson</p>
+                                        <p class="text-sm text-text-secondary">Computer Science Professor</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <div class="flex text-accent">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span class="text-sm text-text-secondary ml-2">4.8 (124 reviews)</span>
+                                </div>
+                                <div class="flex items-center space-x-4 text-sm text-text-secondary">
+                                    <span><i class="fas fa-clock mr-1 text-primary"></i>16 weeks</span>
+                                    <span><i class="fas fa-users mr-1 text-primary"></i>25/30 enrolled</span>
+                                    <span><i class="fas fa-calendar mr-1 text-primary"></i>Fall 2025</span>
+                                </div>
+                            </div>
+
+                            <!-- Quick Actions -->
+                            <div class="flex flex-wrap gap-3">
+                                <button class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-3 rounded-lg font-medium hover:shadow-lg transform hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center">
+                                    <i class="fas fa-plus mr-2"></i>Add to Schedule
+                                </button>
+                                <button class="bg-white border border-gray-200 text-text-primary px-6 py-3 rounded-lg font-medium hover:bg-gray-50 transition-all duration-200 flex items-center">
+                                    <i class="fas fa-heart mr-2 text-secondary"></i>Add to Wishlist
+                                </button>
+                                <button class="bg-white border border-gray-200 text-text-primary px-4 py-3 rounded-lg hover:bg-gray-50 transition-all duration-200">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Course Description -->
+                    <section class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal p-8 border border-white/20">
+                        <h2 class="text-2xl font-bold text-text-primary mb-6 flex items-center">
+                            <i class="fas fa-info-circle text-primary mr-3"></i>Course Description
+                        </h2>
+                        <div class="prose max-w-none">
+                            <p class="text-text-secondary leading-relaxed mb-4">
+                                This comprehensive introduction to computer science covers fundamental programming concepts, 
+                                data structures, algorithms, and computational thinking. Students will learn to solve problems 
+                                systematically using programming languages and develop critical thinking skills essential for 
+                                computer science.
+                            </p>
+                            <p class="text-text-secondary leading-relaxed">
+                                The course emphasizes hands-on programming experience with Python, covering topics from basic 
+                                syntax to advanced concepts like object-oriented programming, file handling, and data analysis. 
+                                Students will complete several projects that demonstrate their understanding of core concepts.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- Learning Objectives -->
+                    <section class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal p-8 border border-white/20">
+                        <h2 class="text-2xl font-bold text-text-primary mb-6 flex items-center">
+                            <i class="fas fa-bullseye text-primary mr-3"></i>Learning Objectives
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-success rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-text-primary mb-1">Programming Fundamentals</h4>
+                                    <p class="text-sm text-text-secondary">Master basic programming concepts and Python syntax</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-success rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-text-primary mb-1">Problem Solving</h4>
+                                    <p class="text-sm text-text-secondary">Develop algorithmic thinking and problem-solving skills</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-success rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-text-primary mb-1">Data Structures</h4>
+                                    <p class="text-sm text-text-secondary">Understand arrays, lists, dictionaries, and their applications</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-6 h-6 bg-success rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-text-primary mb-1">Project Development</h4>
+                                    <p class="text-sm text-text-secondary">Complete real-world programming projects</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Prerequisites -->
+                    <section class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal p-8 border border-white/20">
+                        <h2 class="text-2xl font-bold text-text-primary mb-6 flex items-center">
+                            <i class="fas fa-clipboard-list text-primary mr-3"></i>Prerequisites
+                        </h2>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-accent-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-calculator text-accent text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-text-primary">Mathematics</p>
+                                    <p class="text-sm text-text-secondary">High school algebra or equivalent</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-laptop text-primary text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-text-primary">Computer Skills</p>
+                                    <p class="text-sm text-text-secondary">Basic computer literacy and file management</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-secondary-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-brain text-secondary text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-text-primary">Logical Thinking</p>
+                                    <p class="text-sm text-text-secondary">Ability to think logically and solve problems systematically</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Schedule Details -->
+                    <section class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal p-8 border border-white/20">
+                        <h2 class="text-2xl font-bold text-text-primary mb-6 flex items-center">
+                            <i class="fas fa-calendar-alt text-primary mr-3"></i>Schedule Details
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                                    <span class="text-text-secondary">Lecture</span>
+                                    <span class="font-medium text-text-primary">Mon, Wed, Fri 10:00 AM - 11:00 AM</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                                    <span class="text-text-secondary">Lab Session</span>
+                                    <span class="font-medium text-text-primary">Tuesday 2:00 PM - 4:00 PM</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                                    <span class="text-text-secondary">Location</span>
+                                    <span class="font-medium text-text-primary">Science Building, Room 201</span>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                                    <span class="text-text-secondary">Start Date</span>
+                                    <span class="font-medium text-text-primary">August 28, 2025</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                                    <span class="text-text-secondary">End Date</span>
+                                    <span class="font-medium text-text-primary">December 15, 2025</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-gray-100">
+                                    <span class="text-text-secondary">Final Exam</span>
+                                    <span class="font-medium text-text-primary">December 18, 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Instructor Biography -->
+                    <section class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal p-8 border border-white/20">
+                        <h2 class="text-2xl font-bold text-text-primary mb-6 flex items-center">
+                            <i class="fas fa-user-graduate text-primary mr-3"></i>About the Instructor
+                        </h2>
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Dr. Sarah Johnson" class="w-24 h-24 rounded-full object-cover border-4 border-primary" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2016/11/18/19/07/happy-1836445_1280.jpg'; this.onerror=null;" />
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold text-text-primary mb-2">Dr. Sarah Johnson</h3>
+                                <p class="text-text-secondary mb-4">
+                                    Dr. Johnson is a Professor of Computer Science with over 15 years of teaching experience. 
+                                    She holds a Ph.D. in Computer Science from MIT and has published numerous papers in the 
+                                    field of algorithms and data structures. Her research interests include machine learning, 
+                                    artificial intelligence, and educational technology.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-primary-100 text-primary px-3 py-1 rounded-full text-sm">Machine Learning</span>
+                                    <span class="bg-secondary-100 text-secondary px-3 py-1 rounded-full text-sm">Algorithms</span>
+                                    <span class="bg-accent-100 text-accent px-3 py-1 rounded-full text-sm">Data Structures</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Student Reviews -->
+                    <section class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal p-8 border border-white/20">
+                        <h2 class="text-2xl font-bold text-text-primary mb-6 flex items-center">
+                            <i class="fas fa-star text-primary mr-3"></i>Student Reviews
+                        </h2>
+                        <div class="space-y-6">
+                            <!-- Review 1 -->
+                            <div class="border-b border-gray-100 pb-6">
+                                <div class="flex items-start space-x-4">
+                                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b47c?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Emily Chen" class="w-12 h-12 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2016/11/21/12/42/beard-1845166_1280.jpg'; this.onerror=null;" />
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h4 class="font-semibold text-text-primary">Emily Chen</h4>
+                                            <div class="flex text-accent text-sm">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                        </div>
+                                        <p class="text-text-secondary text-sm mb-2">Computer Science Major • Fall 2024</p>
+                                        <p class="text-text-secondary">
+                                            "Excellent introduction to programming! Dr. Johnson explains complex concepts clearly 
+                                            and the hands-on projects really helped me understand the material. Highly recommended 
+                                            for beginners."
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Review 2 -->
+                            <div class="border-b border-gray-100 pb-6">
+                                <div class="flex items-start space-x-4">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Michael Rodriguez" class="w-12 h-12 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2016/11/29/09/38/adult-1868750_1280.jpg'; this.onerror=null;" />
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h4 class="font-semibold text-text-primary">Michael Rodriguez</h4>
+                                            <div class="flex text-accent text-sm">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                        </div>
+                                        <p class="text-text-secondary text-sm mb-2">Engineering Major • Spring 2024</p>
+                                        <p class="text-text-secondary">
+                                            "Great course structure and very supportive instructor. The lab sessions were 
+                                            particularly helpful for getting hands-on experience. Would definitely take 
+                                            another course with Dr. Johnson."
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Load More Reviews -->
+                        <div class="text-center mt-6">
+                            <button class="text-primary hover:text-primary-600 font-medium transition-colors duration-200">
+                                View All 124 Reviews <i class="fas fa-chevron-down ml-1"></i>
+                            </button>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Enrollment Panel (Sticky) -->
+                <div class="lg:col-span-1">
+                    <div class="sticky top-8 space-y-6">
+                        <!-- Enrollment Card -->
+                        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal p-6 border border-white/20">
+                            <div class="text-center mb-6">
+                                <div class="text-3xl font-bold text-text-primary mb-2">$1,299</div>
+                                <p class="text-text-secondary">per semester</p>
+                            </div>
+
+                            <!-- Enrollment Status -->
+                            <div class="bg-success-50 border border-success-200 rounded-lg p-4 mb-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-success-600 font-medium">Available Spots</span>
+                                    <span class="text-success-600 font-bold">5 remaining</span>
+                                </div>
+                                <div class="w-full bg-success-200 rounded-full h-2">
+                                    <div class="bg-success-500 h-2 rounded-full" style="width: 83%"></div>
+                                </div>
+                                <p class="text-xs text-success-600 mt-2">25 of 30 students enrolled</p>
+                            </div>
+
+                            <!-- Enrollment Button -->
+                            <button id="enrollBtn" class="w-full bg-gradient-to-r from-primary to-secondary text-white py-4 px-6 rounded-lg font-medium hover:shadow-lg transform hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center justify-center mb-4">
+                                <i class="fas fa-plus mr-2"></i>
+                                <span id="enrollText">Enroll Now</span>
+                                <div class="hidden ml-2" id="enrollLoader">
+                                    <div class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                                </div>
+                            </button>
+
+                            <!-- Alternative Actions -->
+                            <div class="space-y-3">
+                                <button class="w-full bg-white border border-gray-200 text-text-primary py-3 px-4 rounded-lg font-medium hover:bg-gray-50 transition-all duration-200 flex items-center justify-center">
+                                    <i class="fas fa-heart mr-2 text-secondary"></i>Add to Wishlist
+                                </button>
+                                <button class="w-full bg-white border border-gray-200 text-text-primary py-3 px-4 rounded-lg font-medium hover:bg-gray-50 transition-all duration-200 flex items-center justify-center">
+                                    <i class="fas fa-bell mr-2 text-accent"></i>Get Notified
+                                </button>
+                            </div>
+
+                            <!-- Course Features -->
+                            <div class="mt-6 pt-6 border-t border-gray-100">
+                                <h4 class="font-semibold text-text-primary mb-4">What's Included</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-check-circle text-success"></i>
+                                        <span class="text-sm text-text-secondary">16 weeks of instruction</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-check-circle text-success"></i>
+                                        <span class="text-sm text-text-secondary">Weekly lab sessions</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-check-circle text-success"></i>
+                                        <span class="text-sm text-text-secondary">Course materials included</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-check-circle text-success"></i>
+                                        <span class="text-sm text-text-secondary">Office hours support</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-check-circle text-success"></i>
+                                        <span class="text-sm text-text-secondary">Certificate of completion</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Related Courses -->
+                        <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-modal p-6 border border-white/20">
+                            <h3 class="text-lg font-bold text-text-primary mb-4 flex items-center">
+                                <i class="fas fa-lightbulb text-accent mr-2"></i>Related Courses
+                            </h3>
+                            <div class="space-y-4">
+                                <!-- Related Course 1 -->
+                                <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors duration-200 cursor-pointer">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center text-white font-bold text-sm">
+                                        CS
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-medium text-text-primary text-sm">Data Structures & Algorithms</h4>
+                                        <p class="text-xs text-text-secondary">CS 201 • Dr. Mike Chen</p>
+                                    </div>
+                                </div>
+
+                                <!-- Related Course 2 -->
+                                <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors duration-200 cursor-pointer">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-secondary to-accent rounded-lg flex items-center justify-center text-white font-bold text-sm">
+                                        WD
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-medium text-text-primary text-sm">Web Development Basics</h4>
+                                        <p class="text-xs text-text-secondary">CS 150 • Prof. Lisa Wang</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="w-full mt-4 text-primary hover:text-primary-600 font-medium text-sm transition-colors duration-200">
+                                View All Related Courses <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Schedule Conflict Modal -->
+    <div id="conflictModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-modal max-w-md w-full p-6">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-error-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-exclamation-triangle text-error text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-text-primary mb-2">Schedule Conflict Detected</h3>
+                <p class="text-text-secondary">This course conflicts with your current schedule.</p>
+            </div>
+
+            <!-- Conflicting Course -->
+            <div class="bg-error-50 border border-error-200 rounded-lg p-4 mb-6">
+                <h4 class="font-semibold text-error-600 mb-2">Conflicting Course:</h4>
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-error rounded-lg flex items-center justify-center text-white font-bold text-sm">
+                        MA
+                    </div>
+                    <div>
+                        <p class="font-medium text-text-primary">Calculus I</p>
+                        <p class="text-sm text-text-secondary">Mon, Wed, Fri 10:00 AM - 11:00 AM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resolution Options -->
+            <div class="space-y-3">
+                <button class="w-full bg-gradient-to-r from-primary to-secondary text-white py-3 px-4 rounded-lg font-medium hover:shadow-lg transition-all duration-200">
+                    Drop Conflicting Course & Enroll
+                </button>
+                <button class="w-full bg-white border border-gray-200 text-text-primary py-3 px-4 rounded-lg font-medium hover:bg-gray-50 transition-all duration-200">
+                    Add to Wishlist Instead
+                </button>
+                <button onclick="closeConflictModal()" class="w-full text-text-secondary hover:text-text-primary font-medium transition-colors duration-200">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 px-4 py-6 bg-white/80 backdrop-blur-sm border-t border-white/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center text-sm text-text-secondary">
+                <p>&copy; 2025 CourseHub. All Rights Reserved.</p>
+                <div class="mt-2 space-x-4">
+                    <a href="javascript:void(0)" class="hover:text-primary transition-colors duration-200">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-colors duration-200">Terms of Service</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-colors duration-200">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enrollment functionality
+        document.getElementById('enrollBtn').addEventListener('click', function() {
+            const enrollBtn = this;
+            const enrollText = document.getElementById('enrollText');
+            const enrollLoader = document.getElementById('enrollLoader');
+            
+            // Check for schedule conflicts (simulate)
+            const hasConflict = Math.random() < 0.3; // 30% chance of conflict for demo
+            
+            if (hasConflict) {
+                showConflictModal();
+                return;
+            }
+            
+            // Show loading state
+            enrollText.classList.add('hidden');
+            enrollLoader.classList.remove('hidden');
+            enrollBtn.disabled = true;
+            
+            // Simulate enrollment process
+            setTimeout(() => {
+                // Success animation
+                enrollBtn.classList.add('bounce-success');
+                enrollBtn.style.background = 'linear-gradient(135deg, #10B981, #059669)';
+                enrollText.textContent = 'Enrolled!';
+                enrollText.classList.remove('hidden');
+                enrollLoader.classList.add('hidden');
+                
+                // Update enrollment count
+                const spotsRemaining = document.querySelector('.text-success-600.font-bold');
+                spotsRemaining.textContent = '4 remaining';
+                
+                const enrolledCount = document.querySelector('.text-xs.text-success-600');
+                enrolledCount.textContent = '26 of 30 students enrolled';
+                
+                // Update progress bar
+                const progressBar = document.querySelector('.bg-success-500');
+                progressBar.style.width = '87%';
+                
+                // Show success message
+                setTimeout(() => {
+                    alert('Successfully enrolled in CS 101: Introduction to Computer Science!');
+                    // Redirect to dashboard
+                    window.location.href = 'student_dashboard.html';
+                }, 1000);
+                
+            }, 2000);
+        });
+        
+        // Conflict modal functions
+        function showConflictModal() {
+            document.getElementById('conflictModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeConflictModal() {
+            document.getElementById('conflictModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Wishlist functionality
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Add to Wishlist')) {
+                button.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    if (icon.classList.contains('fas')) {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        this.querySelector('span') ? this.querySelector('span').textContent = 'Add to Wishlist' : null;
+                    } else {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        this.querySelector('span') ? this.querySelector('span').textContent = 'Added to Wishlist' : null;
+                    }
+                });
+            }
+        });
+        
+        // Share functionality
+        document.querySelector('button i.fa-share-alt').parentElement.addEventListener('click', function() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'CS 101: Introduction to Computer Science',
+                    text: 'Check out this amazing computer science course!',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    alert('Course link copied to clipboard!');
+                });
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Real-time enrollment updates (simulate)
+        setInterval(() => {
+            const spotsElement = document.querySelector('.text-success-600.font-bold');
+            if (spotsElement && !spotsElement.textContent.includes('4 remaining')) {
+                const currentSpots = parseInt(spotsElement.textContent);
+                if (currentSpots > 1 && Math.random() < 0.1) { // 10% chance every 5 seconds
+                    const newSpots = currentSpots - 1;
+                    spotsElement.textContent = `${newSpots} remaining`;
+                    
+                    const enrolledCount = document.querySelector('.text-xs.text-success-600');
+                    const newEnrolled = 30 - newSpots;
+                    enrolledCount.textContent = `${newEnrolled} of 30 students enrolled`;
+                    
+                    const progressBar = document.querySelector('.bg-success-500');
+                    progressBar.style.width = `${(newEnrolled / 30) * 100}%`;
+                }
+            }
+        }, 5000);
+        
+        // Check authentication status
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('courseHubUser');
+            if (!user) {
+                // Redirect to login if not authenticated
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

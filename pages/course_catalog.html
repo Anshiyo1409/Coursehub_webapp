@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Catalog - CourseHub</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fcoursehub8411back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary-50 via-secondary-50 to-accent-50">
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-primary-200 to-secondary-200 rounded-full opacity-20 animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-accent-200 to-primary-200 rounded-full opacity-15 animate-pulse" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-secondary-100 to-accent-100 rounded-full opacity-10 animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Header with Search -->
+    <header class="sticky top-0 z-50 px-4 py-4 bg-white/95 backdrop-blur-md border-b border-white/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gradient">CourseHub</h1>
+                        <p class="text-xs text-text-secondary">Course Catalog</p>
+                    </div>
+                </div>
+
+                <!-- Header Controls -->
+                <div class="flex items-center space-x-2">
+                    <!-- Filter Toggle (Mobile) -->
+                    <button class="md:hidden p-2 text-text-secondary hover:text-primary transition-colors duration-200 relative" id="mobileFilterBtn">
+                        <i class="fas fa-filter text-lg"></i>
+                        <span class="absolute -top-1 -right-1 w-5 h-5 bg-primary text-white text-xs rounded-full flex items-center justify-center hidden" id="activeFiltersCount">3</span>
+                    </button>
+
+                    <!-- Sort Dropdown -->
+                    <div class="relative">
+                        <button class="flex items-center space-x-1 p-2 text-text-secondary hover:text-primary transition-colors duration-200" id="sortBtn">
+                            <i class="fas fa-sort text-lg"></i>
+                            <span class="hidden sm:inline text-sm">Sort</span>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-modal border border-gray-100 opacity-0 invisible transition-all duration-200 z-50" id="sortDropdown">
+                            <div class="p-2">
+                                <button class="flex items-center space-x-2 px-3 py-2 text-sm text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md transition-colors duration-200 w-full text-left sort-option" data-sort="relevance">
+                                    <i class="fas fa-star w-4"></i>
+                                    <span>Relevance</span>
+                                    <i class="fas fa-check text-primary ml-auto hidden"></i>
+                                </button>
+                                <button class="flex items-center space-x-2 px-3 py-2 text-sm text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md transition-colors duration-200 w-full text-left sort-option" data-sort="time">
+                                    <i class="fas fa-clock w-4"></i>
+                                    <span>Time</span>
+                                    <i class="fas fa-check text-primary ml-auto hidden"></i>
+                                </button>
+                                <button class="flex items-center space-x-2 px-3 py-2 text-sm text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md transition-colors duration-200 w-full text-left sort-option" data-sort="instructor">
+                                    <i class="fas fa-user w-4"></i>
+                                    <span>Instructor</span>
+                                    <i class="fas fa-check text-primary ml-auto hidden"></i>
+                                </button>
+                                <button class="flex items-center space-x-2 px-3 py-2 text-sm text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md transition-colors duration-200 w-full text-left sort-option" data-sort="availability">
+                                    <i class="fas fa-users w-4"></i>
+                                    <span>Availability</span>
+                                    <i class="fas fa-check text-primary ml-auto hidden"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Avatar -->
+                    <div class="relative">
+                        <button class="flex items-center space-x-2 p-1 rounded-lg hover:bg-gray-50 transition-colors duration-200" id="userMenuBtn">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop&ixlib=rb-4.0.3" alt="User Avatar" class="w-8 h-8 rounded-full object-cover" />
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Search Bar -->
+            <div class="relative">
+                <div class="relative">
+                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-text-secondary"></i>
+                    <input type="text" placeholder="Search courses, instructors, or topics..." class="w-full pl-10 pr-10 py-3 bg-white rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200" id="globalSearch" />
+                    <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-text-secondary hover:text-primary transition-colors duration-200" id="clearSearch">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <!-- Search Suggestions Dropdown -->
+                <div class="absolute top-full left-0 right-0 mt-1 bg-white rounded-lg shadow-modal border border-gray-100 opacity-0 invisible transition-all duration-200 z-50" id="searchSuggestions">
+                    <div class="p-2">
+                        <div class="px-3 py-2 text-xs text-text-secondary font-medium">Recent Searches</div>
+                        <button class="flex items-center space-x-2 px-3 py-2 text-sm text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md transition-colors duration-200 w-full text-left">
+                            <i class="fas fa-history w-4"></i>
+                            <span>Computer Science</span>
+                        </button>
+                        <button class="flex items-center space-x-2 px-3 py-2 text-sm text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md transition-colors duration-200 w-full text-left">
+                            <i class="fas fa-history w-4"></i>
+                            <span>Mathematics 201</span>
+                        </button>
+                        <hr class="my-2" />
+                        <div class="px-3 py-2 text-xs text-text-secondary font-medium">Popular Courses</div>
+                        <button class="flex items-center space-x-2 px-3 py-2 text-sm text-text-secondary hover:text-primary hover:bg-gray-50 rounded-md transition-colors duration-200 w-full text-left">
+                            <i class="fas fa-fire w-4"></i>
+                            <span>Introduction to Programming</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 py-6">
+        <!-- Filter Chips & Controls Row -->
+        <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center space-x-3 overflow-x-auto pb-2">
+                <!-- Active Filter Chips -->
+                <div class="flex items-center space-x-2 whitespace-nowrap" id="activeFilters">
+                    <!-- Filter chips will be dynamically inserted here -->
+                </div>
+                
+                <!-- Filter Button (Desktop) -->
+                <button class="hidden md:flex items-center space-x-2 px-4 py-2 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors duration-200" id="desktopFilterBtn">
+                    <i class="fas fa-filter text-text-secondary"></i>
+                    <span class="text-sm text-text-secondary">Filters</span>
+                </button>
+            </div>
+
+            <!-- Results Count -->
+            <div class="text-sm text-text-secondary flex-shrink-0">
+                <span id="resultsCount">248</span> courses found
+            </div>
+        </div>
+
+        <!-- Course Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8" id="courseGrid">
+            <!-- Course Card 1 -->
+            <div class="course-card group bg-gradient-to-br from-blue-50 to-indigo-100 hover:from-blue-100 hover:to-indigo-200 border-l-4 border-blue-500" data-course-id="cs101">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <h3 class="font-bold text-text-primary group-hover:text-blue-600 transition-colors duration-200">CS 101</h3>
+                        <p class="text-sm text-text-secondary">Introduction to Programming</p>
+                        <p class="text-xs text-blue-600 font-medium mt-1">Dr. Sarah Smith</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">3 Credits</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-2 mb-4">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-text-secondary">Available Spots</span>
+                        <span class="font-medium text-green-600">15/25</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-1">
+                        <div class="bg-green-500 h-1 rounded-full" style="width: 60%"></div>
+                    </div>
+                </div>
+                
+                <div class="space-y-1 mb-4 text-xs text-text-secondary">
+                    <div class="flex items-center">
+                        <i class="fas fa-clock w-3 mr-2"></i>
+                        <span>MWF 10:00 AM - 11:30 AM</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-map-marker-alt w-3 mr-2"></i>
+                        <span>Room 204</span>
+                    </div>
+                </div>
+                
+                <button class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-md text-sm font-medium transition-all duration-200 group-hover:scale-105 add-course-btn" data-course-id="cs101">
+                    <i class="fas fa-plus mr-2"></i>Add Course
+                </button>
+            </div>
+
+            <!-- Course Card 2 -->
+            <div class="course-card group bg-gradient-to-br from-purple-50 to-pink-100 hover:from-purple-100 hover:to-pink-200 border-l-4 border-purple-500" data-course-id="math201">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <h3 class="font-bold text-text-primary group-hover:text-purple-600 transition-colors duration-200">MATH 201</h3>
+                        <p class="text-sm text-text-secondary">Calculus II</p>
+                        <p class="text-xs text-purple-600 font-medium mt-1">Prof. Michael Johnson</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">4 Credits</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-2 mb-4">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-text-secondary">Available Spots</span>
+                        <span class="font-medium text-orange-600">5/30</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-1">
+                        <div class="bg-orange-500 h-1 rounded-full" style="width: 17%"></div>
+                    </div>
+                </div>
+                
+                <div class="space-y-1 mb-4 text-xs text-text-secondary">
+                    <div class="flex items-center">
+                        <i class="fas fa-clock w-3 mr-2"></i>
+                        <span>TR 2:00 PM - 3:30 PM</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-map-marker-alt w-3 mr-2"></i>
+                        <span>Room 305</span>
+                    </div>
+                </div>
+                
+                <button class="w-full bg-purple-500 hover:bg-purple-600 text-white py-2 px-4 rounded-md text-sm font-medium transition-all duration-200 group-hover:scale-105 add-course-btn" data-course-id="math201">
+                    <i class="fas fa-plus mr-2"></i>Add Course
+                </button>
+            </div>
+
+            <!-- Course Card 3 -->
+            <div class="course-card group bg-gradient-to-br from-green-50 to-emerald-100 hover:from-green-100 hover:to-emerald-200 border-l-4 border-green-500" data-course-id="eng102">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <h3 class="font-bold text-text-primary group-hover:text-green-600 transition-colors duration-200">ENG 102</h3>
+                        <p class="text-sm text-text-secondary">Advanced Writing</p>
+                        <p class="text-xs text-green-600 font-medium mt-1">Dr. Emily Williams</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">3 Credits</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-2 mb-4">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-text-secondary">Available Spots</span>
+                        <span class="font-medium text-green-600">18/20</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-1">
+                        <div class="bg-green-500 h-1 rounded-full" style="width: 90%"></div>
+                    </div>
+                </div>
+                
+                <div class="space-y-1 mb-4 text-xs text-text-secondary">
+                    <div class="flex items-center">
+                        <i class="fas fa-clock w-3 mr-2"></i>
+                        <span>MWF 1:00 PM - 2:30 PM</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-map-marker-alt w-3 mr-2"></i>
+                        <span>Room 150</span>
+                    </div>
+                </div>
+                
+                <button class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-md text-sm font-medium transition-all duration-200 group-hover:scale-105 add-course-btn" data-course-id="eng102">
+                    <i class="fas fa-plus mr-2"></i>Add Course
+                </button>
+            </div>
+
+            <!-- Course Card 4 -->
+            <div class="course-card group bg-gradient-to-br from-amber-50 to-orange-100 hover:from-amber-100 hover:to-orange-200 border-l-4 border-amber-500" data-course-id="hist150">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <h3 class="font-bold text-text-primary group-hover:text-amber-600 transition-colors duration-200">HIST 150</h3>
+                        <p class="text-sm text-text-secondary">World History</p>
+                        <p class="text-xs text-amber-600 font-medium mt-1">Prof. Robert Davis</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded-full">3 Credits</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-2 mb-4">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-text-secondary">Available Spots</span>
+                        <span class="font-medium text-green-600">22/25</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-1">
+                        <div class="bg-green-500 h-1 rounded-full" style="width: 88%"></div>
+                    </div>
+                </div>
+                
+                <div class="space-y-1 mb-4 text-xs text-text-secondary">
+                    <div class="flex items-center">
+                        <i class="fas fa-clock w-3 mr-2"></i>
+                        <span>TR 11:00 AM - 12:30 PM</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-map-marker-alt w-3 mr-2"></i>
+                        <span>Room 120</span>
+                    </div>
+                </div>
+                
+                <button class="w-full bg-amber-500 hover:bg-amber-600 text-white py-2 px-4 rounded-md text-sm font-medium transition-all duration-200 group-hover:scale-105 add-course-btn" data-course-id="hist150">
+                    <i class="fas fa-plus mr-2"></i>Add Course
+                </button>
+            </div>
+
+            <!-- Course Card 5 -->
+            <div class="course-card group bg-gradient-to-br from-red-50 to-pink-100 hover:from-red-100 hover:to-pink-200 border-l-4 border-red-500" data-course-id="phys101">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <h3 class="font-bold text-text-primary group-hover:text-red-600 transition-colors duration-200">PHYS 101</h3>
+                        <p class="text-sm text-text-secondary">Physics I</p>
+                        <p class="text-xs text-red-600 font-medium mt-1">Dr. Lisa Chen</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full">4 Credits</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-2 mb-4">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-text-secondary">Available Spots</span>
+                        <span class="font-medium text-red-600">2/30</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-1">
+                        <div class="bg-red-500 h-1 rounded-full" style="width: 7%"></div>
+                    </div>
+                </div>
+                
+                <div class="space-y-1 mb-4 text-xs text-text-secondary">
+                    <div class="flex items-center">
+                        <i class="fas fa-clock w-3 mr-2"></i>
+                        <span>MWF 9:00 AM - 10:30 AM</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-map-marker-alt w-3 mr-2"></i>
+                        <span>Lab 250</span>
+                    </div>
+                </div>
+                
+                <button class="w-full bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded-md text-sm font-medium transition-all duration-200 group-hover:scale-105 add-course-btn" data-course-id="phys101">
+                    <i class="fas fa-plus mr-2"></i>Add Course
+                </button>
+            </div>
+
+            <!-- Course Card 6 -->
+            <div class="course-card group bg-gradient-to-br from-teal-50 to-cyan-100 hover:from-teal-100 hover:to-cyan-200 border-l-4 border-teal-500" data-course-id="chem101">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <h3 class="font-bold text-text-primary group-hover:text-teal-600 transition-colors duration-200">CHEM 101</h3>
+                        <p class="text-sm text-text-secondary">General Chemistry</p>
+                        <p class="text-xs text-teal-600 font-medium mt-1">Prof. David Martinez</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded-full">4 Credits</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-2 mb-4">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-text-secondary">Available Spots</span>
+                        <span class="font-medium text-green-600">12/28</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-1">
+                        <div class="bg-green-500 h-1 rounded-full" style="width: 43%"></div>
+                    </div>
+                </div>
+                
+                <div class="space-y-1 mb-4 text-xs text-text-secondary">
+                    <div class="flex items-center">
+                        <i class="fas fa-clock w-3 mr-2"></i>
+                        <span>TR 3:00 PM - 4:30 PM</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-map-marker-alt w-3 mr-2"></i>
+                        <span>Lab 180</span>
+                    </div>
+                </div>
+                
+                <button class="w-full bg-teal-500 hover:bg-teal-600 text-white py-2 px-4 rounded-md text-sm font-medium transition-all duration-200 group-hover:scale-105 add-course-btn" data-course-id="chem101">
+                    <i class="fas fa-plus mr-2"></i>Add Course
+                </button>
+            </div>
+        </div>
+
+        <!-- Load More Button / Infinite Scroll Trigger -->
+        <div class="text-center">
+            <button class="bg-white border border-gray-200 text-text-secondary px-6 py-3 rounded-lg hover:bg-gray-50 transition-colors duration-200" id="loadMoreBtn">
+                <i class="fas fa-plus mr-2"></i>Load More Courses
+            </button>
+        </div>
+
+        <!-- Loading Skeleton Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-6 hidden" id="skeletonGrid">
+            <div class="skeleton-card bg-white rounded-lg p-6 border border-gray-200">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <div class="skeleton h-4 w-16 mb-2"></div>
+                        <div class="skeleton h-3 w-32 mb-1"></div>
+                        <div class="skeleton h-3 w-20"></div>
+                    </div>
+                    <div class="skeleton h-5 w-16 rounded-full"></div>
+                </div>
+                <div class="space-y-2 mb-4">
+                    <div class="flex justify-between">
+                        <div class="skeleton h-3 w-20"></div>
+                        <div class="skeleton h-3 w-10"></div>
+                    </div>
+                    <div class="skeleton h-1 w-full rounded-full"></div>
+                </div>
+                <div class="space-y-1 mb-4">
+                    <div class="skeleton h-3 w-full"></div>
+                    <div class="skeleton h-3 w-3/4"></div>
+                </div>
+                <div class="skeleton h-8 w-full rounded-md"></div>
+            </div>
+            <!-- Repeat skeleton cards -->
+            <div class="skeleton-card bg-white rounded-lg p-6 border border-gray-200">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <div class="skeleton h-4 w-16 mb-2"></div>
+                        <div class="skeleton h-3 w-32 mb-1"></div>
+                        <div class="skeleton h-3 w-20"></div>
+                    </div>
+                    <div class="skeleton h-5 w-16 rounded-full"></div>
+                </div>
+                <div class="space-y-2 mb-4">
+                    <div class="flex justify-between">
+                        <div class="skeleton h-3 w-20"></div>
+                        <div class="skeleton h-3 w-10"></div>
+                    </div>
+                    <div class="skeleton h-1 w-full rounded-full"></div>
+                </div>
+                <div class="space-y-1 mb-4">
+                    <div class="skeleton h-3 w-full"></div>
+                    <div class="skeleton h-3 w-3/4"></div>
+                </div>
+                <div class="skeleton h-8 w-full rounded-md"></div>
+            </div>
+            <div class="skeleton-card bg-white rounded-lg p-6 border border-gray-200">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <div class="skeleton h-4 w-16 mb-2"></div>
+                        <div class="skeleton h-3 w-32 mb-1"></div>
+                        <div class="skeleton h-3 w-20"></div>
+                    </div>
+                    <div class="skeleton h-5 w-16 rounded-full"></div>
+                </div>
+                <div class="space-y-2 mb-4">
+                    <div class="flex justify-between">
+                        <div class="skeleton h-3 w-20"></div>
+                        <div class="skeleton h-3 w-10"></div>
+                    </div>
+                    <div class="skeleton h-1 w-full rounded-full"></div>
+                </div>
+                <div class="space-y-1 mb-4">
+                    <div class="skeleton h-3 w-full"></div>
+                    <div class="skeleton h-3 w-3/4"></div>
+                </div>
+                <div class="skeleton h-8 w-full rounded-md"></div>
+            </div>
+            <div class="skeleton-card bg-white rounded-lg p-6 border border-gray-200">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <div class="skeleton h-4 w-16 mb-2"></div>
+                        <div class="skeleton h-3 w-32 mb-1"></div>
+                        <div class="skeleton h-3 w-20"></div>
+                    </div>
+                    <div class="skeleton h-5 w-16 rounded-full"></div>
+                </div>
+                <div class="space-y-2 mb-4">
+                    <div class="flex justify-between">
+                        <div class="skeleton h-3 w-20"></div>
+                        <div class="skeleton h-3 w-10"></div>
+                    </div>
+                    <div class="skeleton h-1 w-full rounded-full"></div>
+                </div>
+                <div class="space-y-1 mb-4">
+                    <div class="skeleton h-3 w-full"></div>
+                    <div class="skeleton h-3 w-3/4"></div>
+                </div>
+                <div class="skeleton h-8 w-full rounded-md"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Filter Panel Overlay -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 opacity-0 invisible transition-all duration-300 z-50" id="filterOverlay">
+        <div class="absolute right-0 top-0 h-full w-full max-w-sm bg-white transform translate-x-full transition-transform duration-300" id="filterPanel">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-text-primary">Filter Courses</h3>
+                    <button class="text-text-secondary hover:text-text-primary transition-colors duration-200" id="closeFilterPanel">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="overflow-y-auto h-full pb-20">
+                <div class="p-6 space-y-6">
+                    <!-- Subject Filter -->
+                    <div>
+                        <h4 class="font-medium text-text-primary mb-3 flex items-center justify-between">
+                            <span>Subject</span>
+                            <button class="text-xs text-primary hover:text-primary-600 transition-colors duration-200" id="toggleSubject">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </h4>
+                        <div class="space-y-2" id="subjectFilters">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="computer-science" />
+                                <span class="text-sm text-text-secondary">Computer Science</span>
+                                <span class="ml-auto text-xs text-text-secondary">(42)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="mathematics" />
+                                <span class="text-sm text-text-secondary">Mathematics</span>
+                                <span class="ml-auto text-xs text-text-secondary">(38)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="english" />
+                                <span class="text-sm text-text-secondary">English</span>
+                                <span class="ml-auto text-xs text-text-secondary">(25)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="history" />
+                                <span class="text-sm text-text-secondary">History</span>
+                                <span class="ml-auto text-xs text-text-secondary">(19)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="physics" />
+                                <span class="text-sm text-text-secondary">Physics</span>
+                                <span class="ml-auto text-xs text-text-secondary">(31)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="chemistry" />
+                                <span class="text-sm text-text-secondary">Chemistry</span>
+                                <span class="ml-auto text-xs text-text-secondary">(28)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Time Filter -->
+                    <div>
+                        <h4 class="font-medium text-text-primary mb-3 flex items-center justify-between">
+                            <span>Time</span>
+                            <button class="text-xs text-primary hover:text-primary-600 transition-colors duration-200" id="toggleTime">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </h4>
+                        <div class="space-y-2" id="timeFilters">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="morning" />
+                                <span class="text-sm text-text-secondary">Morning (8:00 AM - 12:00 PM)</span>
+                                <span class="ml-auto text-xs text-text-secondary">(89)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="afternoon" />
+                                <span class="text-sm text-text-secondary">Afternoon (12:00 PM - 5:00 PM)</span>
+                                <span class="ml-auto text-xs text-text-secondary">(124)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="evening" />
+                                <span class="text-sm text-text-secondary">Evening (5:00 PM - 9:00 PM)</span>
+                                <span class="ml-auto text-xs text-text-secondary">(35)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Instructor Filter -->
+                    <div>
+                        <h4 class="font-medium text-text-primary mb-3 flex items-center justify-between">
+                            <span>Instructor</span>
+                            <button class="text-xs text-primary hover:text-primary-600 transition-colors duration-200" id="toggleInstructor">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </h4>
+                        <div class="space-y-2" id="instructorFilters">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="smith" />
+                                <span class="text-sm text-text-secondary">Dr. Sarah Smith</span>
+                                <span class="ml-auto text-xs text-text-secondary">(8)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="johnson" />
+                                <span class="text-sm text-text-secondary">Prof. Michael Johnson</span>
+                                <span class="ml-auto text-xs text-text-secondary">(12)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="williams" />
+                                <span class="text-sm text-text-secondary">Dr. Emily Williams</span>
+                                <span class="ml-auto text-xs text-text-secondary">(6)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Credits Filter -->
+                    <div>
+                        <h4 class="font-medium text-text-primary mb-3 flex items-center justify-between">
+                            <span>Credits</span>
+                            <button class="text-xs text-primary hover:text-primary-600 transition-colors duration-200" id="toggleCredits">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </h4>
+                        <div class="space-y-2" id="creditsFilters">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="1" />
+                                <span class="text-sm text-text-secondary">1 Credit</span>
+                                <span class="ml-auto text-xs text-text-secondary">(12)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="2" />
+                                <span class="text-sm text-text-secondary">2 Credits</span>
+                                <span class="ml-auto text-xs text-text-secondary">(28)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="3" />
+                                <span class="text-sm text-text-secondary">3 Credits</span>
+                                <span class="ml-auto text-xs text-text-secondary">(156)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary" value="4" />
+                                <span class="text-sm text-text-secondary">4 Credits</span>
+                                <span class="ml-auto text-xs text-text-secondary">(52)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Panel Footer -->
+            <div class="absolute bottom-0 left-0 right-0 p-6 bg-white border-t border-gray-200">
+                <div class="flex space-x-3">
+                    <button class="flex-1 bg-gray-100 text-text-secondary py-2 px-4 rounded-lg hover:bg-gray-200 transition-colors duration-200" id="clearAllFilters">
+                        Clear All
+                    </button>
+                    <button class="flex-1 bg-primary text-white py-2 px-4 rounded-lg hover:bg-primary-600 transition-colors duration-200" id="applyFilters">
+                        Apply Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Conflict Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 opacity-0 invisible transition-all duration-300 z-50" id="conflictModal">
+        <div class="bg-white rounded-lg max-w-md w-full transform scale-95 transition-transform duration-300" id="conflictModalContent">
+            <div class="p-6">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="w-10 h-10 bg-error-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-exclamation-triangle text-error"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-text-primary">Schedule Conflict Detected</h3>
+                        <p class="text-sm text-text-secondary">The course you're trying to add conflicts with your current schedule.</p>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h4 class="font-medium text-text-primary mb-2">Conflicting Courses:</h4>
+                    <div class="space-y-2" id="conflictingCourses">
+                        <!-- Conflicting courses will be inserted here -->
+                    </div>
+                </div>
+
+                <div class="flex space-x-3">
+                    <button class="flex-1 bg-gray-100 text-text-secondary py-2 px-4 rounded-lg hover:bg-gray-200 transition-colors duration-200" id="cancelAddCourse">
+                        Cancel
+                    </button>
+                    <button class="flex-1 bg-error text-white py-2 px-4 rounded-lg hover:bg-error-600 transition-colors duration-200" id="forceAddCourse">
+                        Add Anyway
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="fixed top-4 right-4 bg-success text-white px-6 py-4 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 z-50" id="successToast">
+        <div class="flex items-center space-x-3">
+            <i class="fas fa-check-circle"></i>
+            <span id="successMessage">Course added successfully!</span>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-sm border-t border-gray-200 md:hidden z-20">
+        <div class="flex items-center justify-around py-2">
+            <a href="student_dashboard.html" class="flex flex-col items-center py-2 px-3 text-text-secondary">
+                <i class="fas fa-home text-lg"></i>
+                <span class="text-xs mt-1">Dashboard</span>
+            </a>
+            <a href="course_catalog.html" class="flex flex-col items-center py-2 px-3 text-primary">
+                <i class="fas fa-search text-lg"></i>
+                <span class="text-xs mt-1">Catalog</span>
+            </a>
+            <a href="weekly_schedule.html" class="flex flex-col items-center py-2 px-3 text-text-secondary">
+                <i class="fas fa-calendar text-lg"></i>
+                <span class="text-xs mt-1">Schedule</span>
+            </a>
+            <button class="flex flex-col items-center py-2 px-3 text-text-secondary">
+                <i class="fas fa-user text-lg"></i>
+                <span class="text-xs mt-1">Profile</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // Course Catalog State
+        let currentFilters = {
+            subjects: [],
+            time: [],
+            instructors: [],
+            credits: []
+        };
+        let currentSort = 'relevance';
+        let currentSearch = '';
+        let isLoading = false;
+
+        // Initialize course catalog
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            const user = localStorage.getItem('courseHubUser');
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Initialize components
+            initializeSearch();
+            initializeFilters();
+            initializeSorting();
+            initializeCourseInteractions();
+            initializeInfiniteScroll();
+            
+            // Set up event listeners
+            setupEventListeners();
+        });
+
+        // Search functionality
+        function initializeSearch() {
+            const globalSearch = document.getElementById('globalSearch');
+            const clearSearch = document.getElementById('clearSearch');
+            const searchSuggestions = document.getElementById('searchSuggestions');
+            let searchTimeout;
+
+            globalSearch.addEventListener('input', function(e) {
+                const query = e.target.value.trim();
+                currentSearch = query;
+
+                // Clear existing timeout
+                clearTimeout(searchTimeout);
+
+                // Show/hide clear button
+                clearSearch.style.display = query ? 'block' : 'none';
+
+                // Debounce search
+                searchTimeout = setTimeout(() => {
+                    performSearch(query);
+                }, 300);
+
+                // Show suggestions
+                if (query.length > 0) {
+                    showSearchSuggestions();
+                } else {
+                    hideSearchSuggestions();
+                }
+            });
+
+            globalSearch.addEventListener('focus', function() {
+                if (globalSearch.value.trim()) {
+                    showSearchSuggestions();
+                }
+            });
+
+            clearSearch.addEventListener('click', function() {
+                globalSearch.value = '';
+                currentSearch = '';
+                clearSearch.style.display = 'none';
+                hideSearchSuggestions();
+                performSearch('');
+            });
+
+            // Hide suggestions when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!globalSearch.contains(e.target) && !searchSuggestions.contains(e.target)) {
+                    hideSearchSuggestions();
+                }
+            });
+        }
+
+        function showSearchSuggestions() {
+            const searchSuggestions = document.getElementById('searchSuggestions');
+            searchSuggestions.classList.remove('opacity-0', 'invisible');
+        }
+
+        function hideSearchSuggestions() {
+            const searchSuggestions = document.getElementById('searchSuggestions');
+            searchSuggestions.classList.add('opacity-0', 'invisible');
+        }
+
+        function performSearch(query) {
+            // Simulate search functionality
+            console.log('Searching for:', query);
+            updateResultsCount();
+            
+            // In a real app, this would make an API call
+            // For now, we'll just filter visible courses
+            filterVisibleCourses();
+        }
+
+        // Filter functionality
+        function initializeFilters() {
+            const filterOverlay = document.getElementById('filterOverlay');
+            const filterPanel = document.getElementById('filterPanel');
+            const mobileFilterBtn = document.getElementById('mobileFilterBtn');
+            const desktopFilterBtn = document.getElementById('desktopFilterBtn');
+            const closeFilterPanel = document.getElementById('closeFilterPanel');
+            const applyFilters = document.getElementById('applyFilters');
+            const clearAllFilters = document.getElementById('clearAllFilters');
+
+            // Open filter panel
+            [mobileFilterBtn, desktopFilterBtn].forEach(btn => {
+                if (btn) {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        showFilterPanel();
+                    });
+                }
+            });
+
+            // Close filter panel
+            [closeFilterPanel, filterOverlay].forEach(el => {
+                el.addEventListener('click', function(e) {
+                    if (e.target === filterOverlay || e.target === closeFilterPanel) {
+                        hideFilterPanel();
+                    }
+                });
+            });
+
+            // Apply filters
+            applyFilters.addEventListener('click', function() {
+                applyCurrentFilters();
+                hideFilterPanel();
+            });
+
+            // Clear all filters
+            clearAllFilters.addEventListener('click', function() {
+                clearFilters();
+            });
+
+            // Initialize filter toggles
+            initializeFilterToggles();
+        }
+
+        function initializeFilterToggles() {
+            const toggleButtons = ['toggleSubject', 'toggleTime', 'toggleInstructor', 'toggleCredits'];
+            const filterSections = ['subjectFilters', 'timeFilters', 'instructorFilters', 'creditsFilters'];
+
+            toggleButtons.forEach((toggleId, index) => {
+                const toggleBtn = document.getElementById(toggleId);
+                const filterSection = document.getElementById(filterSections[index]);
+                
+                if (toggleBtn && filterSection) {
+                    toggleBtn.addEventListener('click', function() {
+                        const isExpanded = !filterSection.classList.contains('hidden');
+                        filterSection.classList.toggle('hidden');
+                        toggleBtn.querySelector('i').classList.toggle('fa-chevron-down', isExpanded);
+                        toggleBtn.querySelector('i').classList.toggle('fa-chevron-up', !isExpanded);
+                    });
+                }
+            });
+        }
+
+        function showFilterPanel() {
+            const filterOverlay = document.getElementById('filterOverlay');
+            const filterPanel = document.getElementById('filterPanel');
+            
+            filterOverlay.classList.remove('opacity-0', 'invisible');
+            filterPanel.classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideFilterPanel() {
+            const filterOverlay = document.getElementById('filterOverlay');
+            const filterPanel = document.getElementById('filterPanel');
+            
+            filterOverlay.classList.add('opacity-0', 'invisible');
+            filterPanel.classList.add('translate-x-full');
+            document.body.style.overflow = '';
+        }
+
+        function applyCurrentFilters() {
+            // Collect selected filters
+            const subjectInputs = document.querySelectorAll('#subjectFilters input[type="checkbox"]:checked');
+            const timeInputs = document.querySelectorAll('#timeFilters input[type="checkbox"]:checked');
+            const instructorInputs = document.querySelectorAll('#instructorFilters input[type="checkbox"]:checked');
+            const creditsInputs = document.querySelectorAll('#creditsFilters input[type="checkbox"]:checked');
+
+            currentFilters.subjects = Array.from(subjectInputs).map(input => input.value);
+            currentFilters.time = Array.from(timeInputs).map(input => input.value);
+            currentFilters.instructors = Array.from(instructorInputs).map(input => input.value);
+            currentFilters.credits = Array.from(creditsInputs).map(input => input.value);
+
+            updateActiveFilterChips();
+            filterVisibleCourses();
+            updateResultsCount();
+        }
+
+        function clearFilters() {
+            // Uncheck all checkboxes
+            document.querySelectorAll('#filterPanel input[type="checkbox"]').forEach(input => {
+                input.checked = false;
+            });
+
+            // Reset current filters
+            currentFilters = {
+                subjects: [],
+                time: [],
+                instructors: [],
+                credits: []
+            };
+
+            updateActiveFilterChips();
+            filterVisibleCourses();
+            updateResultsCount();
+        }
+
+        function updateActiveFilterChips() {
+            const activeFilters = document.getElementById('activeFilters');
+            activeFilters.innerHTML = '';
+
+            const allActiveFilters = [
+                ...currentFilters.subjects.map(s => ({ type: 'subject', value: s })),
+                ...currentFilters.time.map(t => ({ type: 'time', value: t })),
+                ...currentFilters.instructors.map(i => ({ type: 'instructor', value: i })),
+                ...currentFilters.credits.map(c => ({ type: 'credits', value: c }))
+            ];
+
+            allActiveFilters.forEach(filter => {
+                const chip = createFilterChip(filter);
+                activeFilters.appendChild(chip);
+            });
+
+            // Update mobile filter count
+            const mobileCount = document.getElementById('activeFiltersCount');
+            if (allActiveFilters.length > 0) {
+                mobileCount.textContent = allActiveFilters.length;
+                mobileCount.classList.remove('hidden');
+            } else {
+                mobileCount.classList.add('hidden');
+            }
+        }
+
+        function createFilterChip(filter) {
+            const chip = document.createElement('div');
+            chip.className = 'flex items-center space-x-1 bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm whitespace-nowrap';
+            
+            const label = getFilterLabel(filter.type, filter.value);
+            chip.innerHTML = `
+                <span>${label}</span>
+                <button class="text-primary-600 hover:text-primary-800 ml-1" onclick="removeFilter('${filter.type}', '${filter.value}')">
+                    <i class="fas fa-times text-xs"></i>
+                </button>
+            `;
+            
+            return chip;
+        }
+
+        function getFilterLabel(type, value) {
+            const labels = {
+                'computer-science': 'Computer Science',
+                'mathematics': 'Mathematics',
+                'english': 'English',
+                'history': 'History',
+                'physics': 'Physics',
+                'chemistry': 'Chemistry',
+                'morning': 'Morning',
+                'afternoon': 'Afternoon',
+                'evening': 'Evening',
+                'smith': 'Dr. Smith',
+                'johnson': 'Prof. Johnson',
+                'williams': 'Dr. Williams',
+                '1': '1 Credit',
+                '2': '2 Credits',
+                '3': '3 Credits',
+                '4': '4 Credits'
+            };
+            return labels[value] || value;
+        }
+
+        function removeFilter(type, value) {
+            currentFilters[type + 's'] = currentFilters[type + 's'].filter(item => item !== value);
+            
+            // Uncheck corresponding checkbox
+            const checkbox = document.querySelector(`#filterPanel input[value="${value}"]`);
+            if (checkbox) {
+                checkbox.checked = false;
+            }
+            
+            updateActiveFilterChips();
+            filterVisibleCourses();
+            updateResultsCount();
+        }
+
+        // Sorting functionality
+        function initializeSorting() {
+            const sortBtn = document.getElementById('sortBtn');
+            const sortDropdown = document.getElementById('sortDropdown');
+            const sortOptions = document.querySelectorAll('.sort-option');
+
+            sortBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                sortDropdown.classList.toggle('opacity-0');
+                sortDropdown.classList.toggle('invisible');
+            });
+
+            sortOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const sortType = this.dataset.sort;
+                    currentSort = sortType;
+                    
+                    // Update UI
+                    sortOptions.forEach(opt => {
+                        opt.querySelector('.fa-check').classList.add('hidden');
+                    });
+                    this.querySelector('.fa-check').classList.remove('hidden');
+                    
+                    // Hide dropdown
+                    sortDropdown.classList.add('opacity-0', 'invisible');
+                    
+                    // Apply sort
+                    sortCourses(sortType);
+                });
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function() {
+                sortDropdown.classList.add('opacity-0', 'invisible');
+            });
+        }
+
+        function sortCourses(sortType) {
+            console.log('Sorting by:', sortType);
+            // In a real app, this would re-fetch and re-render courses
+            // For now, we'll just simulate the sorting
+            showLoadingSkeleton();
+            setTimeout(() => {
+                hideLoadingSkeleton();
+            }, 1000);
+        }
+
+        // Course interaction functionality
+        function initializeCourseInteractions() {
+            const addCourseButtons = document.querySelectorAll('.add-course-btn');
+            
+            addCourseButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const courseId = this.dataset.courseId;
+                    attemptAddCourse(courseId);
+                });
+            });
+
+            // Course card click for details
+            const courseCards = document.querySelectorAll('.course-card');
+            courseCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (!e.target.closest('.add-course-btn')) {
+                        const courseId = this.dataset.courseId;
+                        viewCourseDetails(courseId);
+                    }
+                });
+            });
+        }
+
+        function attemptAddCourse(courseId) {
+            // Simulate conflict detection
+            const hasConflict = Math.random() > 0.7; // 30% chance of conflict
+            
+            if (hasConflict) {
+                showConflictModal(courseId);
+            } else {
+                addCourseToSchedule(courseId);
+            }
+        }
+
+        function showConflictModal(courseId) {
+            const conflictModal = document.getElementById('conflictModal');
+            const conflictModalContent = document.getElementById('conflictModalContent');
+            const conflictingCourses = document.getElementById('conflictingCourses');
+            
+            // Simulate conflicting courses
+            conflictingCourses.innerHTML = `
+                <div class="bg-error-50 border border-error-200 rounded-lg p-3">
+                    <div class="font-medium text-error-800">CS 201 - Data Structures</div>
+                    <div class="text-sm text-error-600">MWF 10:00 AM - 11:30 AM • Room 206</div>
+                </div>
+            `;
+            
+            conflictModal.classList.remove('opacity-0', 'invisible');
+            conflictModalContent.classList.remove('scale-95');
+            conflictModalContent.classList.add('scale-100');
+            
+            // Handle modal actions
+            document.getElementById('cancelAddCourse').onclick = () => hideConflictModal();
+            document.getElementById('forceAddCourse').onclick = () => {
+                hideConflictModal();
+                addCourseToSchedule(courseId, true);
+            };
+        }
+
+        function hideConflictModal() {
+            const conflictModal = document.getElementById('conflictModal');
+            const conflictModalContent = document.getElementById('conflictModalContent');
+            
+            conflictModal.classList.add('opacity-0', 'invisible');
+            conflictModalContent.classList.remove('scale-100');
+            conflictModalContent.classList.add('scale-95');
+        }
+
+        function addCourseToSchedule(courseId, forced = false) {
+            // Simulate adding course
+            showSuccessToast(`Course ${forced ? 'added with conflicts' : 'added successfully'}!`);
+            
+            // Update button state
+            const button = document.querySelector(`[data-course-id="${courseId}"] .add-course-btn`);
+            if (button) {
+                button.innerHTML = '<i class="fas fa-check mr-2"></i>Added';
+                button.classList.remove('bg-blue-500', 'hover:bg-blue-600');
+                button.classList.add('bg-success', 'cursor-not-allowed');
+                button.disabled = true;
+            }
+        }
+
+        function showSuccessToast(message) {
+            const successToast = document.getElementById('successToast');
+            const successMessage = document.getElementById('successMessage');
+            
+            successMessage.textContent = message;
+            successToast.classList.remove('translate-x-full');
+            
+            setTimeout(() => {
+                successToast.classList.add('translate-x-full');
+            }, 3000);
+        }
+
+        function viewCourseDetails(courseId) {
+            // Navigate to course details page
+            window.location.href = `course_details.html?id=${courseId}`;
+        }
+
+        // Infinite scroll functionality
+        function initializeInfiniteScroll() {
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            
+            loadMoreBtn.addEventListener('click', function() {
+                loadMoreCourses();
+            });
+
+            // Intersection Observer for automatic infinite scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !isLoading) {
+                        loadMoreCourses();
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            observer.observe(loadMoreBtn);
+        }
+
+        function loadMoreCourses() {
+            if (isLoading) return;
+            
+            isLoading = true;
+            showLoadingSkeleton();
+            
+            // Simulate API call
+            setTimeout(() => {
+                hideLoadingSkeleton();
+                // In a real app, append new course cards here
+                isLoading = false;
+            }, 1500);
+        }
+
+        function showLoadingSkeleton() {
+            document.getElementById('skeletonGrid').classList.remove('hidden');
+        }
+
+        function hideLoadingSkeleton() {
+            document.getElementById('skeletonGrid').classList.add('hidden');
+        }
+
+        // Utility functions
+        function filterVisibleCourses() {
+            // In a real app, this would filter the course grid based on search and filters
+            console.log('Filtering courses with:', { currentSearch, currentFilters, currentSort });
+        }
+
+        function updateResultsCount() {
+            const resultsCount = document.getElementById('resultsCount');
+            // Simulate dynamic count
+            const count = Math.floor(Math.random() * 100) + 150;
+            resultsCount.textContent = count;
+        }
+
+        // Setup additional event listeners
+        function setupEventListeners() {
+            // Close modals with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    hideFilterPanel();
+                    hideConflictModal();
+                    hideSearchSuggestions();
+                }
+            });
+
+            // Pull to refresh on mobile
+            let startY = 0;
+            let pullDistance = 0;
+            const pullThreshold = 100;
+
+            document.addEventListener('touchstart', function(e) {
+                startY = e.touches[0].clientY;
+            });
+
+            document.addEventListener('touchmove', function(e) {
+                if (window.scrollY === 0) {
+                    pullDistance = e.touches[0].clientY - startY;
+                    if (pullDistance > 0 && pullDistance < pullThreshold) {
+                        document.body.style.transform = `translateY(${pullDistance * 0.5}px)`;
+                        document.body.style.opacity = 1 - (pullDistance / pullThreshold) * 0.2;
+                    }
+                }
+            });
+
+            document.addEventListener('touchend', function() {
+                if (pullDistance > pullThreshold) {
+                    // Trigger refresh
+                    location.reload();
+                } else {
+                    document.body.style.transform = '';
+                    document.body.style.opacity = '';
+                }
+                pullDistance = 0;
+            });
+        }
+
+        // Make removeFilter function global for onclick handlers
+        window.removeFilter = removeFilter;
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
